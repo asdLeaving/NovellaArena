@@ -6,8 +6,8 @@
   <title>导入文稿 · NovellaArena</title>
   <link rel="stylesheet" href="assets/style.css?v=9d32c97bc7490af4faa036ecaa5b76379f3597266494db9a53adf7abcb677ad6">
   <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/models.js?v=054a39d812e9d32ecd969134ead2162f3179da19ca3ac30b6376b01d8839d58f"></script>
-  <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/import-files.js?v=9a093ca3f2adee69e2e297db52345e52cd286ba0244d71d69830998b7432cd1d"></script>
-  <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/ingest.js?v=594a7626cc9bbef0f01f717a6ced1c355f9ba9db91476d380f0e6b4bf2aae228"></script>
+  <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/import-files.js?v=03f2a00c4b26459ccd9b1362bd5876cefeb318825c8b40ed4c3ed98d1c42e017"></script>
+  <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/ingest.js?v=a90128e7e05a0fa869f4642bb39361904d23340a47ed51425f94ddd469f4de67"></script>
 </head>
 <body data-page="ingest">
   <p class="error asset-message" role="alert">网页脚本未能加载。<button type="button" onclick="location.reload()">重新加载</button></p>
@@ -16,14 +16,17 @@
     <strong>导入文稿</strong>
   </div>
   <main class="page">
-    <p class="lede" id="file-help">把符合「题目_模型_yymmddhhmm.txt」的文稿拖进来。模型名会归一成空格分隔的规范写法，并和已有列合并。网页标注的文稿不会收入。</p>
+    <p class="lede" id="file-help">可一次拖入或选择多篇符合「题目_模型_yymmddhhmm.txt」的文稿。逐篇设置后点击「加入网页」，或点击「全部加入」按各模型默认的 harness 和 effort 连续保存剩余文稿。模型名会归一，并和已有列合并。网页标注的文稿不会收入。</p>
+    <p id="importSupport" class="note hidden" role="status">当前浏览器不支持直接写入网站文件夹，请在支持目录写入的浏览器中打开本页。</p>
     <div class="drop" id="drop">
       <div>
-        <p>把 .txt 拖到这里，或点击选择文件</p>
-        <input id="file" type="file" accept=".txt,text/plain" aria-label="选择 .txt 文稿" aria-describedby="file-help">
+        <p>把一篇或多篇 .txt 拖到这里，或点击选择文件</p>
+        <input id="file" type="file" accept=".txt,text/plain" multiple aria-label="选择一篇或多篇 .txt 文稿" aria-describedby="file-help">
       </div>
     </div>
     <section id="panel" class="hidden">
+      <p id="queueStatus" class="note" role="status"></p>
+      <p id="queueWarnings" class="note" role="status"></p>
       <div class="preview" id="preview" role="status"></div>
       <div class="choice-stack">
         <div class="field">
@@ -103,7 +106,8 @@
       </div>
       <div class="actions">
         <button class="primary" id="save" type="button">加入网页</button>
-        <button class="button" id="export" type="button">下载导入包</button>
+        <button class="button" id="saveAll" type="button" title="按各篇文稿所属模型的默认 harness 和 effort，导入全部待处理文稿">全部加入</button>
+        <button class="button" id="skip" type="button">跳过此篇</button>
         <span id="dirLabel" class="note"></span>
       </div>
       <p id="message" class="note" role="status"></p>

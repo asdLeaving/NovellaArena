@@ -8,33 +8,31 @@ const vm = require("node:vm");
 const browser = { window: {}, navigator: {}, Blob, TextEncoder };
 const source = fs.readFileSync(path.join(__dirname, "../assets/import-files.js"), "utf8");
 vm.runInNewContext(source, browser);
-const { zip, save } = browser.window.ArenaImportFiles;
+const { save, parseLibraryIndex, updateLibraryIndex } = browser.window.ArenaImportFiles;
 
-test("the ZIP stores UTF-8 paths, intact files and valid central-directory offsets", async () => {
-  const files = new Map([["texts/题目.txt", "123456789"], ["prompts/题目.txt", "第二行\r\n"]]);
-  const data = Buffer.from(await zip(files).arrayBuffer());
-  const end = data.length - 22;
-  assert.equal(data.readUInt32LE(end), 0x06054b50);
-  assert.equal(data.readUInt16LE(end + 10), files.size);
-  let central = data.readUInt32LE(end + 16);
-  for (const [name, expected] of files) {
-    assert.equal(data.readUInt32LE(central), 0x02014b50);
-    const length = data.readUInt16LE(central + 28);
-    assert.equal(data.toString("utf8", central + 46, central + 46 + length), name);
-    const local = data.readUInt32LE(central + 42);
-    assert.equal(data.readUInt32LE(local), 0x04034b50);
-    assert.equal(data.readUInt16LE(local + 6), 0x0800);
-    if (expected === "123456789") assert.equal(data.readUInt32LE(local + 14), 0xcbf43926);
-    const start = local + 30 + length;
-    assert.equal(data.toString("utf8", start, start + data.readUInt32LE(local + 22)), expected);
-    central += 46 + length;
-  }
-  assert.equal(central, end);
+test("updating the library index preserves unrelated entries and replaces changed titles and references", () => {
+  const index = parseLibraryIndex('\ufeff{"titles":{"texts/旧稿.txt":"旧标题","texts/保留.txt":"保留标题"},"references":{"prompts/保留.txt":"保留参考"}}');
+  updateLibraryIndex(index, new Map([
+    ["texts/旧稿.txt", "\ufeff\r\n牺牲阳极\r\n一\r\n正文"],
+    ["texts/无标题.txt", "第一章\n正文"],
+    ["prompts/新题.txt", "（《前一个标题》，收入《文集》）\n要求"],
+  ]));
+  assert.equal(index.titles["texts/旧稿.txt"], "牺牲阳极");
+  assert.equal(index.titles["texts/保留.txt"], "保留标题");
+  assert.equal(index.titles["texts/无标题.txt"], undefined);
+  assert.equal(index.references["prompts/新题.txt"], "前一个标题");
+  assert.equal(index.references["prompts/保留.txt"], "保留参考");
+  updateLibraryIndex(index, new Map([["texts/旧稿.txt", "一\n正文"], ["prompts/新题.txt", "不再使用参考作品"]]));
+  assert.equal(index.titles["texts/旧稿.txt"], undefined);
+  assert.equal(index.references["prompts/新题.txt"], undefined);
+  assert.throws(() => parseLibraryIndex("{broken"), /library-index.json/);
+  assert.throws(() => parseLibraryIndex('{"titles":[],"references":{}}'), /library-index.json/);
 });
 
-test("a catalog write failure restores existing bytes and removes a newly created prompt", async () => {
+test("a catalog write failure rolls back text, prompt and title index together", async () => {
   const catalog = '{"models":[],"topics":[],"entries":[]}';
-  const stored = new Map([["data/catalog.json", new Blob([catalog])], ["texts/原稿.txt", new Blob(["原稿\r\n"])]]);
+  const oldIndex = '{"titles":{"texts/原稿.txt":"旧标题"},"references":{}}';
+  const stored = new Map([["data/catalog.json", new Blob([catalog])], ["texts/原稿.txt", new Blob(["原稿\r\n"])], ["data/library-index.json", new Blob([oldIndex])]]);
   let fail = true;
   function directory(prefix) {
     return {
@@ -62,13 +60,21 @@ test("a catalog write failure restores existing bytes and removes a newly create
     };
   }
   const root = directory("");
-  const build = () => new Map([["texts/原稿.txt", "修订"], ["prompts/新题.txt", "提示"], ["data/catalog.json", catalog + "\n"]]);
+  const build = async () => {
+    const index = await browser.window.ArenaImportFiles.readLibraryIndex(root);
+    const files = new Map([["texts/原稿.txt", "修订"], ["prompts/新题.txt", "提示"]]);
+    files.set("data/library-index.json", JSON.stringify(updateLibraryIndex(index, files)));
+    files.set("data/catalog.json", catalog + "\n");
+    return files;
+  };
   await assert.rejects(save(root, build), /write interrupted/);
   assert.equal(await stored.get("texts/原稿.txt").text(), "原稿\r\n");
   assert.equal(await stored.get("data/catalog.json").text(), catalog);
+  assert.equal(await stored.get("data/library-index.json").text(), oldIndex);
   assert.equal(stored.has("prompts/新题.txt"), false);
   fail = false;
   await save(root, build);
   assert.equal(await stored.get("texts/原稿.txt").text(), "修订");
   assert.equal(await stored.get("prompts/新题.txt").text(), "提示");
+  assert.equal(JSON.parse(await stored.get("data/library-index.json").text()).titles["texts/原稿.txt"], "修订");
 });

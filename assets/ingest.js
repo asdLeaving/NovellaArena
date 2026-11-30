@@ -5,6 +5,11 @@
   var pending = null;
   var rootHandle = null;
   var saving = false;
+  var bulkSaving = false;
+  var queueLoading = false;
+  var queue = [];
+  var queueStats = { total: 0, saved: 0, skipped: 0 };
+  var queueWarnings = [];
   var draftKey = "arena:import:" + location.pathname + ":";
 
   function $(id) { return document.getElementById(id); }
@@ -65,7 +70,91 @@
     try {
       sessionStorage.removeItem(draftKey + "file");
       sessionStorage.removeItem(draftKey + "fields");
+      sessionStorage.removeItem(draftKey + "queue");
     } catch {}
+  }
+
+  function rememberQueue() {
+    if (!queue.length) {
+      forgetDraft();
+      return false;
+    }
+    try {
+      sessionStorage.removeItem(draftKey + "file");
+      sessionStorage.setItem(draftKey + "queue", JSON.stringify({ files: queue, stats: queueStats, warnings: queueWarnings }));
+      return true;
+    } catch {
+      // Remove an older queue rather than restore files that were already processed.
+      try { sessionStorage.removeItem(draftKey + "queue"); } catch {}
+      return false;
+    }
+  }
+
+  function updateQueueStatus() {
+    $("queueStatus").textContent = "本批 " + queueStats.total + " 篇 · 已加入 " + queueStats.saved
+      + " 篇 · 待处理 " + queue.length + " 篇" + (queueStats.skipped ? " · 已跳过 " + queueStats.skipped + " 篇" : "");
+    $("queueWarnings").textContent = queueWarnings.join("；");
+    $("skip").disabled = saving || bulkSaving || queueLoading || !queue.length;
+    const cannotSave = saving || bulkSaving || queueLoading || !window.showDirectoryPicker || !pending || pending.checking || typeof pending.text !== "string";
+    $("save").disabled = $("saveAll").disabled = cannotSave;
+    $("saveAll").textContent = bulkSaving ? "正在全部加入…" : "全部加入";
+    $("file").disabled = saving || bulkSaving || queueLoading || !window.showDirectoryPicker;
+  }
+
+  async function enqueueFiles(files) {
+    if (saving || bulkSaving || queueLoading || !window.showDirectoryPicker) return;
+    var selected = Array.from(files || []);
+    if (!selected.length) return;
+    if (!queue.length) {
+      pending = null;
+      queueStats = { total: 0, saved: 0, skipped: 0 };
+      queueWarnings = [];
+      forgetDraft();
+    }
+    queueLoading = true;
+    $("panel").classList.remove("hidden");
+    updateQueueStatus();
+    var loaded = await Promise.all(selected.map(async function (file) {
+      var error = parseName(file.name).error;
+      if (error) return { error: file.name + "：" + error };
+      try {
+        return { name: file.name, text: await file.text() };
+      } catch {
+        return { error: file.name + "：读取失败，请重新选择文件。" };
+      }
+    }));
+    queueStats.total += selected.length;
+    loaded.forEach(function (item) {
+      if (item.error) {
+        queueStats.skipped++;
+        queueWarnings.push(item.error);
+      } else {
+        queue.push(item);
+      }
+    });
+    queueLoading = false;
+    var hasDraft = rememberQueue();
+    if (pending) {
+      pending.hasDraft = hasDraft;
+      rememberFields();
+    } else if (queue.length) {
+      await showFile(queue[0]);
+    } else {
+      $("preview").textContent = "没有可导入的文稿，请检查文件名后重新选择。";
+    }
+    updateQueueStatus();
+  }
+
+  async function advanceQueue(saved) {
+    if (saved) queueStats.saved++;
+    else queueStats.skipped++;
+    queue.shift();
+    pending = null;
+    try { sessionStorage.removeItem(draftKey + "fields"); } catch {}
+    rememberQueue();
+    if (queue.length) await showFile(queue[0]);
+    else $("message").textContent = "本批文稿已处理完毕。返回本地主页即可查看。";
+    updateQueueStatus();
   }
 
   function rememberFields() {
@@ -93,7 +182,6 @@
 
   async function showFile(file, restoredFields) {
     if (saving) return;
-    if (!restoredFields) forgetDraft();
     var parsed = parseName(file.name);
     $("panel").classList.remove("hidden");
     $("message").textContent = "";
@@ -101,14 +189,12 @@
       pending = null;
       $("preview").textContent = parsed.error;
       $("save").disabled = true;
-      $("export").disabled = true;
       $("releaseWrap").classList.add("hidden");
       return;
     }
     var selection = { parsed: parsed, checking: true, visibilityManual: false, visibilityMedian: null, edited: {} };
     pending = selection;
     $("save").disabled = true;
-    $("export").disabled = true;
     $("preview").textContent = parsed.topic + "  ·  " + parsed.model + "  ·  " + parsed.time
       + "  ·  正在核对最新模型列表…";
     var preset = modelsApi.presetHarnessEffort(parsed.model, parsed.time);
@@ -123,16 +209,9 @@
     syncCustom($("effort"), $("effortCustomWrap"));
     $("releaseWrap").classList.add("hidden");
     setReleased("");
-    var textReady = file.text().then(function (text) {
-      if (selection !== pending) return;
-      selection.text = text;
-      try {
-        sessionStorage.setItem(draftKey + "file", JSON.stringify({ name: file.name, text: text }));
-        selection.hasDraft = true;
-      } catch {}
-    }).catch(function () {
-      if (selection === pending) $("message").textContent = "读取文稿失败，请重新选择文件。";
-    });
+    selection.text = file.text;
+    selection.hasDraft = rememberQueue();
+    updateQueueStatus();
     try {
       var catalog = await latestCatalog();
       if (pending !== selection) return;
@@ -154,12 +233,11 @@
       $("releaseWrap").classList.remove("hidden");
       setReleased(modelsApi.modelReleased(parsed.model));
     } finally {
-      await textReady;
       if (pending === selection) {
         if (restoredFields) applyFields(restoredFields);
         selection.checking = false;
-        $("save").disabled = $("export").disabled = typeof selection.text !== "string";
-        if (typeof selection.text === "string" && !selection.hasDraft) $("message").textContent += " 此标签页无法暂存文稿，关闭前请保存或下载。";
+        if (typeof selection.text === "string" && !selection.hasDraft) $("message").textContent += " 此标签页无法暂存本批文稿，关闭前请处理完毕。";
+        updateQueueStatus();
         rememberFields();
       }
     }
@@ -296,39 +374,23 @@
     }
   }
 
-  async function latestLibraryIndex() {
-    if (rootHandle) return filesApi.readLibraryIndex(rootHandle);
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
-    try {
-      const response = await fetch(filesApi.libraryIndexPath, { cache: "no-cache", signal: controller.signal });
-      if (response.status === 404) return { titles: {}, references: {} };
-      if (!response.ok) throw new Error("读取 " + filesApi.libraryIndexPath + " 失败（HTTP " + response.status + "）。");
-      return filesApi.parseLibraryIndex(await response.text());
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-
-  function downloadPackage(files, filename) {
-    const url = URL.createObjectURL(filesApi.zip(files));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename.slice(0, -4) + ".zip";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  }
-
   function chosen(id) {
     return choiceValue($(id)) === "__custom" ? $(id + "Custom").value.trim() : choiceValue($(id));
   }
 
-  async function save(asDownload) {
-    if (saving || !pending || pending.checking || typeof pending.text !== "string") return;
+  async function save(useDefaults = false) {
+    if (saving || (bulkSaving && !useDefaults) || queueLoading || !window.showDirectoryPicker || !pending || pending.checking || typeof pending.text !== "string") return false;
     const selection = pending;
     const parsed = selection.parsed;
+    if (useDefaults) {
+      const preset = modelsApi.presetHarnessEffort(parsed.model, parsed.time);
+      setChoice($("harness"), preset.harness);
+      setChoice($("effort"), preset.effort);
+      syncCustom($("harness"), $("harnessCustomWrap"));
+      syncCustom($("effort"), $("effortCustomWrap"));
+      selection.edited.harness = selection.edited.effort = true;
+      rememberFields();
+    }
     const harness = chosen("harness");
     const effort = chosen("effort");
     const released = readReleased();
@@ -349,7 +411,7 @@
     const promptText = $("prompt").value.trim();
     const promptGrade = choiceValue($("promptGrade"));
     async function buildFiles(catalog) {
-      const libraryIndex = await latestLibraryIndex();
+      const libraryIndex = await filesApi.readLibraryIndex(rootHandle);
       const entry = applyToCatalog(catalog, parsed, harness, effort, grade, released, promptText, promptGrade, hiddenOverride, selection.edited);
       const files = new Map([[entry.file, selection.text]]);
       if (promptText) {
@@ -364,33 +426,25 @@
     saving = true;
     const fields = Array.from($("panel").querySelectorAll("input, textarea, .choice-row button")).filter(field => !field.disabled);
     fields.forEach(field => field.disabled = true);
-    $("save").disabled = $("export").disabled = true;
-    $("file").disabled = true;
-    $("message").textContent = asDownload ? "正在准备导入包…" : "正在写入…";
+    updateQueueStatus();
+    $("message").textContent = "正在写入…";
+    let saved = false;
     try {
-      if (asDownload) {
-        const catalog = await latestCatalog();
-        downloadPackage(await buildFiles(catalog), parsed.filename);
-        $("message").textContent = "已生成 ZIP。请解压到与当前目录版本一致的网站文件夹，再运行「推送更新.bat」。";
-      } else {
-        if (!rootHandle) {
-          const dir = await window.showDirectoryPicker({ mode: "readwrite", id: "novella-arena" });
-          await dir.getFileHandle("index.html");
-          await filesApi.catalogText(dir);
-          rootHandle = dir;
-        }
-        await filesApi.save(rootHandle, buildFiles);
-        $("dirLabel").textContent = "已写入 " + rootHandle.name;
-        $("message").textContent = "已保存。返回本地主页即可查看，双击「推送更新.bat」可提交到 GitHub。";
+      if (!rootHandle) {
+        const dir = await window.showDirectoryPicker({ mode: "readwrite", id: "novella-arena" });
+        await dir.getFileHandle("index.html");
+        await filesApi.catalogText(dir);
+        rootHandle = dir;
       }
-      forgetDraft();
-      selection.hasDraft = false;
+      await filesApi.save(rootHandle, buildFiles);
+      $("dirLabel").textContent = "已写入 " + rootHandle.name;
+      saved = true;
     } catch (error) {
       if (error.name === "AbortError") {
-        $("message").textContent = "操作已取消或读取超时。文稿仍在，可重试或下载导入包。";
+        $("message").textContent = "操作已取消或读取超时。文稿仍在，可重新点击「加入网页」。";
       } else if (error.name === "NotFoundError" || error.name === "NotAllowedError" || error.name === "SecurityError") {
         rootHandle = null;
-        $("message").textContent = "请重新选择含有 data/catalog.json 的网站文件夹并允许写入，或下载导入包。";
+        $("message").textContent = "请重新选择含有 data/catalog.json 的网站文件夹并允许写入。";
       } else {
         const prefix = error instanceof SyntaxError ? "data/catalog.json 解析失败。" : "导入未完成。";
         $("message").textContent = prefix + (error.message || "请重试。");
@@ -398,8 +452,26 @@
     } finally {
       saving = false;
       fields.forEach(field => field.disabled = false);
-      $("save").disabled = $("export").disabled = false;
-      $("file").disabled = false;
+      updateQueueStatus();
+    }
+    if (saved) await advanceQueue(true);
+    return saved;
+  }
+
+  async function saveAll() {
+    if (bulkSaving || saving || queueLoading || !window.showDirectoryPicker || !pending || pending.checking) return;
+    bulkSaving = true;
+    const fields = Array.from($("panel").querySelectorAll("input, textarea, .choice-row button")).filter(field => !field.disabled);
+    fields.forEach(field => field.disabled = true);
+    updateQueueStatus();
+    try {
+      while (queue.length) {
+        if (!await save(true)) break;
+      }
+    } finally {
+      bulkSaving = false;
+      fields.forEach(field => field.disabled = false);
+      updateQueueStatus();
     }
   }
 
@@ -462,7 +534,7 @@
 
   var drop = $("drop");
   drop.addEventListener("click", function (event) {
-    if (event.target !== $("file") && !saving) $("file").click();
+    if (event.target !== $("file") && !saving && !bulkSaving && !queueLoading) $("file").click();
   });
   drop.addEventListener("dragover", function (event) {
     event.preventDefault();
@@ -472,11 +544,11 @@
   drop.addEventListener("drop", function (event) {
     event.preventDefault();
     drop.classList.remove("hot");
-    var file = event.dataTransfer.files && event.dataTransfer.files[0];
-    if (file) showFile(file);
+    enqueueFiles(event.dataTransfer.files);
   });
   $("file").addEventListener("change", function () {
-    if ($("file").files[0]) showFile($("file").files[0]);
+    enqueueFiles($("file").files);
+    $("file").value = "";
   });
   function bindChoices(group, onPick) {
     group.addEventListener("click", function (event) {
@@ -503,11 +575,14 @@
   bindDatePart($("releaseYear"), $("releaseMonth"), 4);
   bindDatePart($("releaseMonth"), $("releaseDay"), 2);
   bindDatePart($("releaseDay"), null, 2);
-  $("save").addEventListener("click", () => save(false));
-  $("export").addEventListener("click", () => save(true));
+  $("save").addEventListener("click", () => save());
+  $("saveAll").addEventListener("click", saveAll);
+  $("skip").addEventListener("click", function () {
+    if (!saving && !bulkSaving && !queueLoading && queue.length) return advanceQueue(false);
+  });
   if (!window.showDirectoryPicker) {
-    $("save").hidden = true;
-    $("export").classList.add("primary");
+    $("importSupport").classList.remove("hidden");
+    $("file").disabled = true;
   }
   $("panel").addEventListener("input", function (event) {
     if (pending && /^(?:harness|effort)Custom$/.test(event.target.id)) {
@@ -518,10 +593,16 @@
   $("panel").addEventListener("click", rememberFields);
   window.addEventListener("pagehide", rememberFields);
   try {
+    var savedQueue = JSON.parse(sessionStorage.getItem(draftKey + "queue") || "null");
     var savedFile = JSON.parse(sessionStorage.getItem(draftKey + "file") || "null");
-    if (savedFile && typeof savedFile.text === "string" && typeof savedFile.name === "string") {
+    var restored = savedQueue && Array.isArray(savedQueue.files) ? savedQueue.files : savedFile ? [savedFile] : [];
+    queue = restored.filter(file => typeof file.text === "string" && typeof file.name === "string" && !parseName(file.name).error);
+    if (queue.length) {
+      queueStats = savedQueue && savedQueue.stats || { total: queue.length, saved: 0, skipped: 0 };
+      queueWarnings = savedQueue && Array.isArray(savedQueue.warnings) ? savedQueue.warnings : [];
       var fields = JSON.parse(sessionStorage.getItem(draftKey + "fields") || "{}");
-      showFile(new File([savedFile.text], savedFile.name, { type: "text/plain" }), fields);
+      showFile(queue[0], fields);
     }
   } catch { forgetDraft(); }
+  updateQueueStatus();
 })();

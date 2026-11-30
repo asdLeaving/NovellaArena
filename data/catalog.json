@@ -2321,7 +2321,7 @@
       "time": "202610181707",
       "effort": "xhigh",
       "harness": "cursor",
-      "grade": "",
+      "grade": "D",
       "file": "texts/附魅V2_Grok4.7_2610181707.txt",
       "manual": true
     },
@@ -4785,7 +4785,7 @@
       "time": "202611232153",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/意识V2_Claude-Opus-5.5_2611232153.txt",
       "manual": true
     },
@@ -5029,6 +5029,116 @@
       "harness": "claude chat",
       "grade": "",
       "file": "texts/投资者经理_Claude-Opus-5.5_2611291147.txt",
+      "manual": true
+    },
+    {
+      "id": "拒稿_GPT-5.6-Sol_2611301021",
+      "topic": "拒稿",
+      "model": "GPT 5.6 Sol",
+      "time": "202611301021",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/拒稿_GPT-5.6-Sol_2611301021.txt",
+      "manual": true
+    },
+    {
+      "id": "独居_GPT-5.6-Sol_2611301025",
+      "topic": "独居",
+      "model": "GPT 5.6 Sol",
+      "time": "202611301025",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/独居_GPT-5.6-Sol_2611301025.txt",
+      "manual": true
+    },
+    {
+      "id": "中年教授_GPT-5.6-Sol_2611301026",
+      "topic": "中年教授",
+      "model": "GPT 5.6 Sol",
+      "time": "202611301026",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/中年教授_GPT-5.6-Sol_2611301026.txt",
+      "manual": true
+    },
+    {
+      "id": "公关_GPT-5.6-Sol_2611301039",
+      "topic": "公关",
+      "model": "GPT 5.6 Sol",
+      "time": "202611301039",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/公关_GPT-5.6-Sol_2611301039.txt",
+      "manual": true
+    },
+    {
+      "id": "投资者经理_GPT-5.6-Sol_2611301042",
+      "topic": "投资者经理",
+      "model": "GPT 5.6 Sol",
+      "time": "202611301042",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/投资者经理_GPT-5.6-Sol_2611301042.txt",
+      "manual": true
+    },
+    {
+      "id": "魔法少女_GPT-5.6-Sol_2611301103",
+      "topic": "魔法少女",
+      "model": "GPT 5.6 Sol",
+      "time": "202611301103",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/魔法少女_GPT-5.6-Sol_2611301103.txt",
+      "manual": true
+    },
+    {
+      "id": "贵族败类_GPT-5.6-Sol_2611301116",
+      "topic": "贵族败类",
+      "model": "GPT 5.6 Sol",
+      "time": "202611301116",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/贵族败类_GPT-5.6-Sol_2611301116.txt",
+      "manual": true
+    },
+    {
+      "id": "投资者经理_GPT-6.2-Astra_2611301201",
+      "topic": "投资者经理",
+      "model": "GPT 6.2 Astra",
+      "time": "202611301201",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/投资者经理_GPT-6.2-Astra_2611301201.txt",
+      "manual": true
+    },
+    {
+      "id": "魔法少女_GPT-6.2-Astra_2611301202",
+      "topic": "魔法少女",
+      "model": "GPT 6.2 Astra",
+      "time": "202611301202",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/魔法少女_GPT-6.2-Astra_2611301202.txt",
+      "manual": true
+    },
+    {
+      "id": "贵族败类_GPT-6.2-Astra_2611301212",
+      "topic": "贵族败类",
+      "model": "GPT 6.2 Astra",
+      "time": "202611301212",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/贵族败类_GPT-6.2-Astra_2611301212.txt",
       "manual": true
     }
   ]

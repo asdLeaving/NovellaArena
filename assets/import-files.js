@@ -4,7 +4,6 @@
 
   const catalogPath = "data/catalog.json";
   const libraryIndexPath = "data/library-index.json";
-  const encoder = new TextEncoder();
 
   function parseCatalog(text) {
     const catalog = JSON.parse(text.replace(/^\uFEFF/, ""));
@@ -120,7 +119,7 @@
           rollbackFailed = true;
         }
       }
-      if (rollbackFailed) throw new Error("写入中断。请检查所选目录中的正文、提示词和 catalog.json，再重试。");
+      if (rollbackFailed) throw new Error("写入中断。请检查所选目录中的正文、提示词、标题索引和 catalog.json，再重试。");
       throw error;
     }
   }
@@ -130,55 +129,6 @@
     return navigator.locks ? navigator.locks.request("novellaarena-import", run) : run();
   }
 
-  // ZIP's stored method keeps these small UTF-8 files portable without a library.
-  const crcTable = Uint32Array.from({ length: 256 }, (_, i) => {
-    let crc = i;
-    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
-    return crc;
-  });
-
-  function zip(files) {
-    const contents = [];
-    const directory = [];
-    let offset = 0;
-    let directorySize = 0;
-    const now = new Date();
-    const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >>> 1);
-    const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
-    for (const [path, text] of files) {
-      const name = encoder.encode(path);
-      const data = encoder.encode(text);
-      let crc = 0xffffffff;
-      for (const byte of data) crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 255];
-      const local = new DataView(new ArrayBuffer(30));
-      local.setUint32(0, 0x04034b50, true);
-      local.setUint16(4, 20, true);
-      local.setUint16(6, 0x0800, true);
-      local.setUint16(10, dosTime, true);
-      local.setUint16(12, dosDate, true);
-      local.setUint32(14, ~crc, true);
-      local.setUint32(18, data.length, true);
-      local.setUint32(22, data.length, true);
-      local.setUint16(26, name.length, true);
-      const central = new DataView(new ArrayBuffer(46));
-      central.setUint32(0, 0x02014b50, true);
-      central.setUint16(4, 20, true);
-      new Uint8Array(central.buffer, 6, 26).set(new Uint8Array(local.buffer, 4));
-      central.setUint32(42, offset, true);
-      contents.push(local, name, data);
-      directory.push(central, name);
-      offset += 30 + name.length + data.length;
-      directorySize += 46 + name.length;
-    }
-    const end = new DataView(new ArrayBuffer(22));
-    end.setUint32(0, 0x06054b50, true);
-    end.setUint16(8, files.size, true);
-    end.setUint16(10, files.size, true);
-    end.setUint32(12, directorySize, true);
-    end.setUint32(16, offset, true);
-    return new Blob([...contents, ...directory, end], { type: "application/zip" });
-  }
-
   window.ArenaImportFiles = { catalogPath, catalogText, parseCatalog, libraryIndexPath, parseLibraryIndex,
-    readLibraryIndex, updateLibraryIndex, save, zip };
+    readLibraryIndex, updateLibraryIndex, save };
 })();
