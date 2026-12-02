@@ -493,14 +493,14 @@
     },
     {
       "name": "魔法少女",
-      "grade": "D",
+      "grade": "E",
       "promptFile": "prompts/魔法少女.txt",
       "promptAt": "2026-11-28 08:54",
       "promptManual": true
     },
     {
       "name": "贵族败类",
-      "grade": "D",
+      "grade": "E",
       "promptFile": "prompts/贵族败类.txt",
       "promptAt": "2026-11-28 14:45",
       "promptManual": true
@@ -510,6 +510,20 @@
       "grade": "B",
       "promptFile": "prompts/投资者经理.txt",
       "promptAt": "2026-11-29 11:47",
+      "promptManual": true
+    },
+    {
+      "name": "同寝V2",
+      "grade": "E",
+      "promptFile": "prompts/同寝V2.txt",
+      "promptAt": "2026-12-01 15:23",
+      "promptManual": true
+    },
+    {
+      "name": "同寝V3",
+      "grade": "E",
+      "promptFile": "prompts/同寝V3.txt",
+      "promptAt": "2026-12-02 12:12",
       "promptManual": true
     }
   ],
@@ -923,7 +937,7 @@
       "time": "202610012200",
       "effort": "high",
       "harness": "cursor",
-      "grade": "B",
+      "grade": "C",
       "file": "texts/双线_Claude-Opus-5.5_2610012200.txt",
       "manual": false
     },
@@ -934,7 +948,7 @@
       "time": "202610020006",
       "effort": "xhigh",
       "harness": "cursor",
-      "grade": "B",
+      "grade": "C",
       "file": "texts/双线_GPT-5.6-Sol_2610020006.txt",
       "manual": false
     },
@@ -2321,7 +2335,7 @@
       "time": "202610181707",
       "effort": "xhigh",
       "harness": "cursor",
-      "grade": "D",
+      "grade": "E",
       "file": "texts/附魅V2_Grok4.7_2610181707.txt",
       "manual": true
     },
@@ -3531,7 +3545,7 @@
       "time": "202611121032",
       "effort": "medium",
       "harness": "cursor",
-      "grade": "",
+      "grade": "D",
       "file": "texts/意识V2_Grok4.7_2611121032.txt",
       "manual": true
     },
@@ -3905,7 +3919,7 @@
       "time": "202611180915",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "B",
+      "grade": "C",
       "file": "texts/自闭_Claude-Opus-5.5_2611180915.txt",
       "manual": true
     },
@@ -4235,7 +4249,7 @@
       "time": "202611200025",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "D",
       "file": "texts/投射_Claude-Opus-5.5_2611200025.txt",
       "manual": true
     },
@@ -4290,7 +4304,7 @@
       "time": "202611201047",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "B",
+      "grade": "C",
       "file": "texts/追求_Claude-Opus-5.5_2611201047.txt",
       "manual": true
     },
@@ -5004,8 +5018,8 @@
       "model": "Claude Opus 5.5",
       "time": "202611280854",
       "effort": "high",
-      "harness": "claude chat",
-      "grade": "",
+      "harness": "claude code",
+      "grade": "B",
       "file": "texts/魔法少女_Claude-Opus-5.5_2611280854.txt",
       "manual": true
     },
@@ -5015,7 +5029,7 @@
       "model": "Claude Opus 5.5",
       "time": "202611281445",
       "effort": "xhigh",
-      "harness": "claude chat",
+      "harness": "claude code",
       "grade": "",
       "file": "texts/贵族败类_Claude-Opus-5.5_2611281445.txt",
       "manual": true
@@ -5139,6 +5153,116 @@
       "harness": "codex",
       "grade": "",
       "file": "texts/贵族败类_GPT-6.2-Astra_2611301212.txt",
+      "manual": true
+    },
+    {
+      "id": "魔法少女_GPT-6.2-Astra_2612011042",
+      "topic": "魔法少女",
+      "model": "GPT 6.2 Astra",
+      "time": "202612011042",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/魔法少女_GPT-6.2-Astra_2612011042.txt",
+      "manual": true
+    },
+    {
+      "id": "贵族败类_GPT-6.2-Astra_2612011059",
+      "topic": "贵族败类",
+      "model": "GPT 6.2 Astra",
+      "time": "202612011059",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/贵族败类_GPT-6.2-Astra_2612011059.txt",
+      "manual": true
+    },
+    {
+      "id": "贵族败类_GPT-5.6-Sol_2612011217",
+      "topic": "贵族败类",
+      "model": "GPT 5.6 Sol",
+      "time": "202612011217",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/贵族败类_GPT-5.6-Sol_2612011217.txt",
+      "manual": true
+    },
+    {
+      "id": "魔法少女_GPT-5.6-Sol_2612011221",
+      "topic": "魔法少女",
+      "model": "GPT 5.6 Sol",
+      "time": "202612011221",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/魔法少女_GPT-5.6-Sol_2612011221.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V2_claude-opus-5.5_2612011523",
+      "topic": "同寝V2",
+      "model": "Claude Opus 5.5",
+      "time": "202612011523",
+      "effort": "max",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/同寝V2_claude-opus-5.5_2612011523.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V2_GPT-5.6-Sol_2612011557",
+      "topic": "同寝V2",
+      "model": "GPT 5.6 Sol",
+      "time": "202612011557",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/同寝V2_GPT-5.6-Sol_2612011557.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V2_GPT-6.2-Astra_2612011631",
+      "topic": "同寝V2",
+      "model": "GPT 6.2 Astra",
+      "time": "202612011631",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/同寝V2_GPT-6.2-Astra_2612011631.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V3_GPT-6.2-Astra_2612021212",
+      "topic": "同寝V3",
+      "model": "GPT 6.2 Astra",
+      "time": "202612021212",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/同寝V3_GPT-6.2-Astra_2612021212.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V3_claude-opus-5.5_2612021713",
+      "topic": "同寝V3",
+      "model": "Claude Opus 5.5",
+      "time": "202612021713",
+      "effort": "max",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/同寝V3_claude-opus-5.5_2612021713.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V3_GPT-5.6-Sol_2612021800",
+      "topic": "同寝V3",
+      "model": "GPT 5.6 Sol",
+      "time": "202612021800",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/同寝V3_GPT-5.6-Sol_2612021800.txt",
       "manual": true
     }
   ]
