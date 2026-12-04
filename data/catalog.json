@@ -525,6 +525,27 @@
       "promptFile": "prompts/同寝V3.txt",
       "promptAt": "2026-12-02 12:12",
       "promptManual": true
+    },
+    {
+      "name": "生活与胃口",
+      "grade": "B",
+      "promptFile": "prompts/生活与胃口.txt",
+      "promptAt": "2026-12-03 20:13",
+      "promptManual": true
+    },
+    {
+      "name": "四饮者",
+      "grade": "B",
+      "promptFile": "prompts/四饮者.txt",
+      "promptAt": "2026-12-03 20:40",
+      "promptManual": true
+    },
+    {
+      "name": "写作者V3",
+      "grade": "B",
+      "promptFile": "prompts/写作者V3.txt",
+      "promptAt": "2026-12-03 23:46",
+      "promptManual": true
     }
   ],
   "models": [
@@ -2161,7 +2182,8 @@
       "harness": "cursor",
       "grade": "B",
       "file": "texts/酒保_Claude-Opus-5.5_2610180030.txt",
-      "manual": true
+      "manual": true,
+      "preferred": true
     },
     {
       "id": "画师_Claude-Opus-5.5_2610180051",
@@ -3809,7 +3831,7 @@
       "time": "202611171813",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/美国人_Claude-Opus-5.5_2611171813.txt",
       "manual": true
     },
@@ -3908,7 +3930,7 @@
       "time": "202611180852",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "C",
+      "grade": "D",
       "file": "texts/普洱_Claude-Opus-5.5_2611180852.txt",
       "manual": true
     },
@@ -4480,7 +4502,7 @@
       "time": "202611211425",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/工程师_Claude-Opus-5.5_2611211425.txt",
       "manual": true
     },
@@ -4645,7 +4667,7 @@
       "time": "202611221452",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/故事集_Claude-Opus-5.5_2611221452.txt",
       "manual": true
     },
@@ -4733,7 +4755,7 @@
       "time": "202611221742",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "B",
+      "grade": "C",
       "file": "texts/研究者传_Claude-Opus-5.5_2611221742.txt",
       "manual": true
     },
@@ -4865,7 +4887,7 @@
       "time": "202611240949",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/酒保_Claude-Opus-5.5_2611240949.txt",
       "manual": true
     },
@@ -5008,7 +5030,7 @@
       "time": "202611272343",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "D",
       "file": "texts/追求_Claude-Opus-5.5_2611272343.txt",
       "manual": true
     },
@@ -5041,7 +5063,7 @@
       "time": "202611291147",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "D",
       "file": "texts/投资者经理_Claude-Opus-5.5_2611291147.txt",
       "manual": true
     },
@@ -5263,6 +5285,215 @@
       "harness": "codex",
       "grade": "",
       "file": "texts/同寝V3_GPT-5.6-Sol_2612021800.txt",
+      "manual": true
+    },
+    {
+      "id": "生活与胃口_claude-opus-5.5_2612032013",
+      "topic": "生活与胃口",
+      "model": "Claude Opus 5.5",
+      "time": "202612032013",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/生活与胃口_claude-opus-5.5_2612032013.txt",
+      "manual": true
+    },
+    {
+      "id": "四饮者_claude-opus-5.5_2612032040",
+      "topic": "四饮者",
+      "model": "Claude Opus 5.5",
+      "time": "202612032040",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/四饮者_claude-opus-5.5_2612032040.txt",
+      "manual": true
+    },
+    {
+      "id": "写作者V3_Claude-Opus-5.5_2612032346",
+      "topic": "写作者V3",
+      "model": "Claude Opus 5.5",
+      "time": "202612032346",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/写作者V3_Claude-Opus-5.5_2612032346.txt",
+      "manual": true
+    },
+    {
+      "id": "独居_Claude-Opus-5.5_2612032350",
+      "topic": "独居",
+      "model": "Claude Opus 5.5",
+      "time": "202612032350",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/独居_Claude-Opus-5.5_2612032350.txt",
+      "manual": true
+    },
+    {
+      "id": "生活与胃口_GPT-6.2-Astra_2612041019",
+      "topic": "生活与胃口",
+      "model": "GPT 6.2 Astra",
+      "time": "202612041019",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/生活与胃口_GPT-6.2-Astra_2612041019.txt",
+      "manual": true
+    },
+    {
+      "id": "四饮者_GPT-6.2-Astra_2612041022",
+      "topic": "四饮者",
+      "model": "GPT 6.2 Astra",
+      "time": "202612041022",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/四饮者_GPT-6.2-Astra_2612041022.txt",
+      "manual": true
+    },
+    {
+      "id": "写作者V3_GPT-6.2-Astra_2612041024",
+      "topic": "写作者V3",
+      "model": "GPT 6.2 Astra",
+      "time": "202612041024",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/写作者V3_GPT-6.2-Astra_2612041024.txt",
+      "manual": true
+    },
+    {
+      "id": "科技乌托邦_Claude-Opus-5.5_2612041029",
+      "topic": "科技乌托邦",
+      "model": "Claude Opus 5.5",
+      "time": "202612041029",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/科技乌托邦_Claude-Opus-5.5_2612041029.txt",
+      "manual": true
+    },
+    {
+      "id": "魔力_claude-opus-5.5_2612041031",
+      "topic": "魔力",
+      "model": "Claude Opus 5.5",
+      "time": "202612041031",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "D",
+      "file": "texts/魔力_claude-opus-5.5_2612041031.txt",
+      "manual": true
+    },
+    {
+      "id": "写作者V3_Claude-Opus-5.5_2612041031",
+      "topic": "写作者V3",
+      "model": "Claude Opus 5.5",
+      "time": "202612041031",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/写作者V3_Claude-Opus-5.5_2612041031.txt",
+      "manual": true
+    },
+    {
+      "id": "生活与胃口_GPT-5.6-Sol_2612041044",
+      "topic": "生活与胃口",
+      "model": "GPT 5.6 Sol",
+      "time": "202612041044",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/生活与胃口_GPT-5.6-Sol_2612041044.txt",
+      "manual": true
+    },
+    {
+      "id": "四饮者_GPT-5.6-Sol_2612041048",
+      "topic": "四饮者",
+      "model": "GPT 5.6 Sol",
+      "time": "202612041048",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/四饮者_GPT-5.6-Sol_2612041048.txt",
+      "manual": true
+    },
+    {
+      "id": "写作者V3_GPT-5.6-Sol_2612041048",
+      "topic": "写作者V3",
+      "model": "GPT 5.6 Sol",
+      "time": "202612041048",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/写作者V3_GPT-5.6-Sol_2612041048.txt",
+      "manual": true
+    },
+    {
+      "id": "追求_Claude-Opus-5.5_2612041105",
+      "topic": "追求",
+      "model": "Claude Opus 5.5",
+      "time": "202612041105",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/追求_Claude-Opus-5.5_2612041105.txt",
+      "manual": true
+    },
+    {
+      "id": "废土_claude-opus-5.5_2612041107",
+      "topic": "废土",
+      "model": "Claude Opus 5.5",
+      "time": "202612041107",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "C",
+      "file": "texts/废土_claude-opus-5.5_2612041107.txt",
+      "manual": true
+    },
+    {
+      "id": "公关_Claude-Opus-5.5_2612041628",
+      "topic": "公关",
+      "model": "Claude Opus 5.5",
+      "time": "202612041628",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/公关_Claude-Opus-5.5_2612041628.txt",
+      "manual": true
+    },
+    {
+      "id": "投资者经理_claude-opus-5.5_2612041652",
+      "topic": "投资者经理",
+      "model": "Claude Opus 5.5",
+      "time": "202612041652",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/投资者经理_claude-opus-5.5_2612041652.txt",
+      "manual": true
+    },
+    {
+      "id": "灰域驾驶员_Claude-Opus-5.5_2612041710",
+      "topic": "灰域驾驶员",
+      "model": "Claude Opus 5.5",
+      "time": "202612041710",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/灰域驾驶员_Claude-Opus-5.5_2612041710.txt",
+      "manual": true
+    },
+    {
+      "id": "普洱_claude-opus-5.5_2612041716",
+      "topic": "普洱",
+      "model": "Claude Opus 5.5",
+      "time": "202612041716",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/普洱_claude-opus-5.5_2612041716.txt",
       "manual": true
     }
   ]
