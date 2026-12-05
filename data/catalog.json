@@ -4359,7 +4359,7 @@
       "time": "202611201151",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "D",
       "file": "texts/废土V2_Claude-Opus-5.5_2611201151.txt",
       "manual": true
     },
@@ -4447,7 +4447,7 @@
       "time": "202611210156",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "E",
       "file": "texts/走走停停_GPT-5.6-Sol_2611210156.txt",
       "manual": true
     },
@@ -4458,7 +4458,7 @@
       "time": "202611211013",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/追求_Claude-Opus-5.5_2611211013.txt",
       "manual": true
     },
@@ -4799,7 +4799,7 @@
       "time": "202611231544",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/工程师日记_Claude-Opus-5.5_2611231544.txt",
       "manual": true
     },
@@ -5327,7 +5327,7 @@
       "time": "202612032350",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/独居_Claude-Opus-5.5_2612032350.txt",
       "manual": true
     },
@@ -5371,7 +5371,7 @@
       "time": "202612041029",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/科技乌托邦_Claude-Opus-5.5_2612041029.txt",
       "manual": true
     },
@@ -5393,7 +5393,7 @@
       "time": "202612041031",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/写作者V3_Claude-Opus-5.5_2612041031.txt",
       "manual": true
     },
@@ -5437,7 +5437,7 @@
       "time": "202612041105",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/追求_Claude-Opus-5.5_2612041105.txt",
       "manual": true
     },
@@ -5459,7 +5459,7 @@
       "time": "202612041628",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/公关_Claude-Opus-5.5_2612041628.txt",
       "manual": true
     },
@@ -5470,7 +5470,7 @@
       "time": "202612041652",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/投资者经理_claude-opus-5.5_2612041652.txt",
       "manual": true
     },
@@ -5481,7 +5481,7 @@
       "time": "202612041710",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/灰域驾驶员_Claude-Opus-5.5_2612041710.txt",
       "manual": true
     },
@@ -5494,6 +5494,61 @@
       "harness": "claude chat",
       "grade": "",
       "file": "texts/普洱_claude-opus-5.5_2612041716.txt",
+      "manual": true
+    },
+    {
+      "id": "灰域驾驶员_Claude-Opus-5.5_2612051117",
+      "topic": "灰域驾驶员",
+      "model": "Claude Opus 5.5",
+      "time": "202612051117",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "D",
+      "file": "texts/灰域驾驶员_Claude-Opus-5.5_2612051117.txt",
+      "manual": true
+    },
+    {
+      "id": "废土V2_Claude-Opus-5.5_2612052157",
+      "topic": "废土V2",
+      "model": "Claude Opus 5.5",
+      "time": "202612052157",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/废土V2_Claude-Opus-5.5_2612052157.txt",
+      "manual": true
+    },
+    {
+      "id": "意识_Claude-Opus-5.5_2612052200",
+      "topic": "意识",
+      "model": "Claude Opus 5.5",
+      "time": "202612052200",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/意识_Claude-Opus-5.5_2612052200.txt",
+      "manual": true
+    },
+    {
+      "id": "废土_claude-opus-5.5_2612052202",
+      "topic": "废土",
+      "model": "Claude Opus 5.5",
+      "time": "202612052202",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/废土_claude-opus-5.5_2612052202.txt",
+      "manual": true
+    },
+    {
+      "id": "闭锁_Claude-Opus-5.5_2612052203",
+      "topic": "闭锁",
+      "model": "Claude Opus 5.5",
+      "time": "202612052203",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/闭锁_Claude-Opus-5.5_2612052203.txt",
       "manual": true
     }
   ]
