@@ -3765,7 +3765,7 @@
       "time": "202611171217",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/侦探V2_Claude-Opus-5.5_2611171217.txt",
       "manual": true
     },
@@ -4183,7 +4183,7 @@
       "time": "202611192009",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "E",
       "file": "texts/普洱_gpt-6.2-astra_2611192009.txt",
       "manual": true
     },
@@ -4491,7 +4491,7 @@
       "time": "202611211424",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "E",
       "file": "texts/走走停停_GPT-6.2-Astra_2611211424.txt",
       "manual": true
     },
@@ -5305,7 +5305,7 @@
       "time": "202612032040",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/四饮者_claude-opus-5.5_2612032040.txt",
       "manual": true
     },
@@ -5404,7 +5404,7 @@
       "time": "202612041044",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "C",
       "file": "texts/生活与胃口_GPT-5.6-Sol_2612041044.txt",
       "manual": true
     },
@@ -5415,7 +5415,7 @@
       "time": "202612041048",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "E",
       "file": "texts/四饮者_GPT-5.6-Sol_2612041048.txt",
       "manual": true
     },
