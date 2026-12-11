@@ -546,6 +546,13 @@
       "promptFile": "prompts/写作者V3.txt",
       "promptAt": "2026-12-03 23:46",
       "promptManual": true
+    },
+    {
+      "name": "科技乌托邦V2",
+      "grade": "E",
+      "promptFile": "prompts/科技乌托邦V2.txt",
+      "promptAt": "2026-12-09 12:46",
+      "promptManual": true
     }
   ],
   "models": [
@@ -3809,7 +3816,7 @@
       "time": "202611171725",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/废土_Claude-Opus-5.5_2611171725.txt",
       "manual": true
     },
@@ -3886,7 +3893,7 @@
       "time": "202611172346",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/行商_Claude-Opus-5.5_2611172346.txt",
       "manual": true
     },
@@ -4051,7 +4058,7 @@
       "time": "202611181603",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/研究院_Claude-Opus-5.5_2611181603.txt",
       "manual": true
     },
@@ -5052,7 +5059,7 @@
       "time": "202611281445",
       "effort": "xhigh",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/贵族败类_Claude-Opus-5.5_2611281445.txt",
       "manual": true
     },
@@ -5294,7 +5301,7 @@
       "time": "202612032013",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/生活与胃口_claude-opus-5.5_2612032013.txt",
       "manual": true
     },
@@ -5549,6 +5556,17 @@
       "harness": "claude chat",
       "grade": "",
       "file": "texts/闭锁_Claude-Opus-5.5_2612052203.txt",
+      "manual": true
+    },
+    {
+      "id": "科技乌托邦V2_Claude-Opus-5.5_2612091246",
+      "topic": "科技乌托邦V2",
+      "model": "Claude Opus 5.5",
+      "time": "202612091246",
+      "effort": "max",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/科技乌托邦V2_Claude-Opus-5.5_2612091246.txt",
       "manual": true
     }
   ]
