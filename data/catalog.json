@@ -527,6 +527,13 @@
       "promptManual": true
     },
     {
+      "name": "同寝V4",
+      "grade": "E",
+      "promptFile": "prompts/同寝V4.txt",
+      "promptAt": "2026-12-12 21:48",
+      "promptManual": true
+    },
+    {
       "name": "生活与胃口",
       "grade": "B",
       "promptFile": "prompts/生活与胃口.txt",
@@ -557,6 +564,11 @@
   ],
   "models": [
     {
+      "name": "GPT 6.3 Astra",
+      "released": "2026-12-11",
+      "hidden": false
+    },
+    {
       "name": "Gemini 4 Neon",
       "released": "2026-11-18",
       "hidden": true
@@ -564,7 +576,7 @@
     {
       "name": "GPT 6.2 Astra",
       "released": "2026-11-17",
-      "hidden": false
+      "hidden": true
     },
     {
       "name": "Qwen 4 Max",
@@ -5567,6 +5579,193 @@
       "harness": "claude chat",
       "grade": "",
       "file": "texts/科技乌托邦V2_Claude-Opus-5.5_2612091246.txt",
+      "manual": true
+    },
+    {
+      "id": "身份_GPT-6.3-Astra_2612121300",
+      "topic": "身份",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121300",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/身份_GPT-6.3-Astra_2612121300.txt",
+      "manual": true
+    },
+    {
+      "id": "自闭_GPT-6.3-Astra_2612121708",
+      "topic": "自闭",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121708",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/自闭_GPT-6.3-Astra_2612121708.txt",
+      "manual": true
+    },
+    {
+      "id": "普洱_GPT-6.3-Astra_2612121712",
+      "topic": "普洱",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121712",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/普洱_GPT-6.3-Astra_2612121712.txt",
+      "manual": true
+    },
+    {
+      "id": "大公司_GPT-6.3-Astra_2612121716",
+      "topic": "大公司",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121716",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/大公司_GPT-6.3-Astra_2612121716.txt",
+      "manual": true
+    },
+    {
+      "id": "母亲V2_GPT-6.3-Astra_2612121747",
+      "topic": "母亲V2",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121747",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/母亲V2_GPT-6.3-Astra_2612121747.txt",
+      "manual": true
+    },
+    {
+      "id": "母亲V2_GPT-6.3-Astra_2612121826",
+      "topic": "母亲V2",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121826",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "C",
+      "file": "texts/母亲V2_GPT-6.3-Astra_2612121826.txt",
+      "manual": true
+    },
+    {
+      "id": "灰域驾驶员_GPT-6.3-Astra_2612121910",
+      "topic": "灰域驾驶员",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121910",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/灰域驾驶员_GPT-6.3-Astra_2612121910.txt",
+      "manual": true
+    },
+    {
+      "id": "四饮者_GPT-6.3-Astra_2612121934",
+      "topic": "四饮者",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121934",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/四饮者_GPT-6.3-Astra_2612121934.txt",
+      "manual": true
+    },
+    {
+      "id": "身份_GPT-6.3-Astra_2612121947",
+      "topic": "身份",
+      "model": "GPT 6.3 Astra",
+      "time": "202612121947",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/身份_GPT-6.3-Astra_2612121947.txt",
+      "manual": true
+    },
+    {
+      "id": "废土V2_GPT-6.3-Astra_2612122018",
+      "topic": "废土V2",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122018",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/废土V2_GPT-6.3-Astra_2612122018.txt",
+      "manual": true
+    },
+    {
+      "id": "中年教授_GPT-6.3-Astra_2612122044",
+      "topic": "中年教授",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122044",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/中年教授_GPT-6.3-Astra_2612122044.txt",
+      "manual": true
+    },
+    {
+      "id": "拒稿_GPT-6.3-Astra_2612122058",
+      "topic": "拒稿",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122058",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "D",
+      "file": "texts/拒稿_GPT-6.3-Astra_2612122058.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V4_GPT-6.3-Astra_2612122148",
+      "topic": "同寝V4",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122148",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/同寝V4_GPT-6.3-Astra_2612122148.txt",
+      "manual": true
+    },
+    {
+      "id": "生活与胃口_GPT-6.3-Astra_2612122235",
+      "topic": "生活与胃口",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122235",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/生活与胃口_GPT-6.3-Astra_2612122235.txt",
+      "manual": true
+    },
+    {
+      "id": "魔力_GPT-6.3-Astra_2612122302",
+      "topic": "魔力",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122302",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/魔力_GPT-6.3-Astra_2612122302.txt",
+      "manual": true
+    },
+    {
+      "id": "同理心_GPT-6.3-Astra_2612122319",
+      "topic": "同理心",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122319",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/同理心_GPT-6.3-Astra_2612122319.txt",
+      "manual": true
+    },
+    {
+      "id": "双线_GPT-6.3-Astra_2612122348",
+      "topic": "双线",
+      "model": "GPT 6.3 Astra",
+      "time": "202612122348",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/双线_GPT-6.3-Astra_2612122348.txt",
       "manual": true
     }
   ]
