@@ -27,7 +27,7 @@
   } catch { /* Private browsing may disable storage. */ }
   let pages = Math.max(1, Number(saved.pages) || 1);
   let selectedGrade = ["", "A", "B", "C", "D", "E"].includes(saved.grade) ? saved.grade : null;
-  let allModels = saved.all === true;
+  let showAllActive = saved.all === true;
   let catalog;
   let models;
   let best;
@@ -37,7 +37,6 @@
   let titleIndexReady = false;
   let covers;
   let rows = [];
-  let emptyStatus;
   let firstRender = true;
 
   function element(tag, className, label) {
@@ -293,21 +292,21 @@
     return td;
   }
 
-  function filterTopics() {
-    const query = topicFilter.value.trim();
-    const revealHidden = allModels || Boolean(query || modelFilter.value.trim());
-    let visible = 0;
-    for (const { tr, topic } of rows) {
-      tr.hidden = !topic.name.includes(query) || (topic.hidden === true && !revealHidden);
-      if (!tr.hidden) visible++;
-    }
-    emptyStatus.hidden = visible > 0;
-  }
-
   function renderTable() {
+    const topicQuery = topicFilter.value.trim();
     const modelQuery = modelFilter.value.trim().toLowerCase();
-    const columns = models.filter(model => modelQuery ? model.name.toLowerCase().includes(modelQuery) : allModels || !model.hidden);
+    const includeHiddenModels = showAllActive || Boolean(topicQuery || modelQuery);
+    const includeHiddenTopics = includeHiddenModels || selectedGrade !== null;
+    const topics = catalog.topics.filter(topic =>
+      (includeHiddenTopics || topic.hidden !== true) && topic.name.includes(topicQuery)
+    );
     const groups = selectedGrade === null ? best : groupEntries(catalog.entries, selectedGrade);
+    const columns = models.filter(model => {
+      if (!includeHiddenModels && model.hidden) return false;
+      if (modelQuery && !model.name.toLowerCase().includes(modelQuery)) return false;
+      // A topic search keeps a column if any matching topic has a work in the selected grade.
+      return !topicQuery || topics.some(topic => groups.has(topic.name + "\0" + model.name));
+    });
     const table = document.createElement("table");
     const head = table.createTHead().insertRow();
     const corner = element("th", "", "题目名称");
@@ -315,7 +314,7 @@
     head.append(corner, ...columns.map(modelHeading));
     const body = table.createTBody();
     rows = [];
-    for (const topic of catalog.topics) {
+    for (const topic of topics) {
       const matches = columns.map(model => groups.get(topic.name + "\0" + model.name));
       if (!matches.some(Boolean)) continue;
       const tr = body.insertRow();
@@ -323,16 +322,16 @@
       const link = topicLink(topic);
       tr.insertCell().append(link);
       columns.forEach((model, i) => tr.append(workCell(model, matches[i])));
-      rows.push({ tr, topic, link });
+      rows.push({ topic, link });
     }
-    emptyStatus = element("p", "table-note", "没有符合当前筛选条件的作品。");
+    const emptyStatus = element("p", "table-note", "没有符合当前筛选条件的作品。");
     emptyStatus.setAttribute("role", "status");
-    filterTopics();
+    emptyStatus.hidden = rows.length > 0;
     wrap.replaceChildren(table, emptyStatus);
     wrap.setAttribute("aria-busy", "false");
     gradeButtons.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.grade === selectedGrade)));
-    showAll.classList.toggle("on", allModels);
-    showAll.setAttribute("aria-pressed", String(allModels));
+    showAll.classList.toggle("on", showAllActive);
+    showAll.setAttribute("aria-pressed", String(showAllActive));
   }
 
   function renderCatalog(data) {
@@ -360,7 +359,7 @@
 
   function saveView() {
     if (!catalog) return;
-    const arenaIndex = { topic: topicFilter.value, model: modelFilter.value, all: allModels, grade: selectedGrade,
+    const arenaIndex = { topic: topicFilter.value, model: modelFilter.value, all: showAllActive, grade: selectedGrade,
       pages, left: wrap.scrollLeft, top: wrap.scrollTop, y: window.scrollY };
     try { sessionStorage.setItem(viewKey, JSON.stringify(arenaIndex)); } catch { /* Storage may be full. */ }
     try { history.replaceState({ ...history.state, arenaIndex }, ""); } catch { /* Storage may be unavailable. */ }
@@ -368,9 +367,10 @@
 
   if (saved.topic != null) topicFilter.value = saved.topic;
   if (saved.model != null) modelFilter.value = saved.model;
-  topicFilter.addEventListener("input", () => { if (catalog) { filterTopics(); saveView(); } });
-  modelFilter.addEventListener("input", () => { if (catalog) { renderTable(); saveView(); } });
-  showAll.addEventListener("click", () => { if (catalog) { allModels = !allModels; renderTable(); saveView(); } });
+  for (const filter of [topicFilter, modelFilter]) {
+    filter.addEventListener("input", () => { if (catalog) { renderTable(); saveView(); } });
+  }
+  showAll.addEventListener("click", () => { if (catalog) { showAllActive = !showAllActive; renderTable(); saveView(); } });
   gradeButtons.forEach(button => button.addEventListener("click", () => {
     if (!catalog) return;
     selectedGrade = selectedGrade === button.dataset.grade ? null : button.dataset.grade;

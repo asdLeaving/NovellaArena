@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="assets/style.css?v=9d32c97bc7490af4faa036ecaa5b76379f3597266494db9a53adf7abcb677ad6">
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
   <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/common.js?v=0c6ef0c167065cdbbc57fe2b1bd5b5123eebf560db602b4a5d4dc826856da47a"></script>
-  <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/site.js?v=5f460ab724f3eb40e6dbb8da175a7f27f67b9750437a6d0b6c331358ac9fb949"></script>
+  <script defer onerror="document.documentElement.classList.add('asset-error')" src="assets/site.js?v=bbe35d3fb823d85f102111b21af7beb1186bff7a9945c90ba5154f537dcdb875"></script>
 </head>
 <body data-page="index">
   <p class="error asset-message" role="alert">网页脚本未能加载。<button type="button" onclick="location.reload()">重新加载</button></p>
@@ -66,13 +66,13 @@
       <li complexity="低" data-model="Claude Opus 5.5" data-topic="异途"></li>
       <li complexity="中" data-model="Claude Opus 5.5" data-topic="侦探"></li>
       <li complexity="高" data-model="Claude Opus 5.5" data-topic="写作者"></li>
+      <li complexity="低" data-model="GPT 6.3 Astra" data-topic="中年教授"></li>
       <li complexity="中" data-model="Claude Opus 5.5" data-topic="高魔"></li>
       <li complexity="低" data-model="Claude Opus 5.5" data-topic="工程师日记"></li>
       <li complexity="中" data-model="Claude Opus 5.5" data-topic="意识V2"></li>
-      <li complexity="中" data-model="Claude Opus 5.5" data-topic="走走停停"></li>
       <li complexity="高" data-model="Claude Opus 5.5" data-topic="独居"></li>
       <li complexity="低" data-model="GPT 5.6 Sol" data-topic="废土"></li>
-      <li complexity="中" data-model="Claude Opus 5.5" data-topic="极乐"></li>
+      <li complexity="中" data-model="Claude Opus 5.5" data-topic="走走停停"></li>
     </ul>
   </section>
   <section class="ratings" id="ratings" aria-labelledby="ratings-heading">
@@ -88,7 +88,7 @@
       <span>题目格反映允许模型原创的开放度，其余格反映生成小说的综合质量（纯个人主观）</span>
     </div>
     <div class="toolbar">
-      <input id="filter" type="search" placeholder="筛选题目" aria-label="筛选题目">
+      <input id="filter" type="search" placeholder="筛选题目" aria-label="筛选题目" title="在全部模型中搜索题目，只显示有匹配文稿的模型列">
       <input id="filter-model" type="search" placeholder="筛选模型" aria-label="筛选模型" title="仅显示匹配模型有文稿的题目，空行自动隐藏">
       <button type="button" id="show-all" aria-pressed="false">显示全部</button>
     </div>
