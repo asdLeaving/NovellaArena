@@ -12,6 +12,7 @@
   const list = $("showcase").querySelector(".showcase-list");
   const slots = Array.from(list.children);
   const cards = new WeakMap();
+  let fitFrame;
   const failedCovers = new Set();
   const fallbackTitles = new Map();
   const pendingTitles = new Set();
@@ -120,10 +121,10 @@
   }
 
   function updateCover(slot, art, src, eager) {
-    if (art.dataset.src === src && !failedCovers.has(slot)) return;
+    const current = art.querySelector("img");
+    if ((current?.getAttribute("src") || "") === src && !failedCovers.has(slot)) return;
     failedCovers.delete(slot);
-    art.dataset.src = src;
-    art.querySelector("img")?.remove();
+    current?.remove();
     art.classList.remove("has-cover");
     if (!src) return;
     const img = element("img", "showcase-cover");
@@ -166,24 +167,45 @@
     });
   }
 
+  function fitShowcaseText() {
+    const lines = list.querySelectorAll(".showcase-title, .showcase-model, .showcase-teaser");
+    // Measure at the normal size again so wider cards can regain their original type size.
+    for (const line of lines) line.style.fontSize = "";
+    const changes = [];
+    for (const line of lines) {
+      const width = line.clientWidth;
+      if (width && line.scrollWidth > width) {
+        const size = parseFloat(getComputedStyle(line).fontSize);
+        changes.push([line, size * (width - 1) / line.scrollWidth]);
+      }
+    }
+    for (const [line, size] of changes) line.style.fontSize = size + "px";
+  }
+
   function renderCards() {
     const limit = Math.min(slots.length, pages * (mobile.matches ? 10 : 15));
+    let textChanged = false;
     slots.forEach((slot, i) => {
       slot.hidden = i >= limit;
       if (slot.hidden) return;
-      const model = slot.dataset.model;
-      const topic = slot.dataset.topic;
-      const entry = slot.dataset.id ? entriesById.get(slot.dataset.id) : best.get(topic + "\0" + model)?.entry;
+      const model = slot.getAttribute("model");
+      const topic = slot.getAttribute("topic");
+      const entry = slot.id ? entriesById.get(slot.id) : best.get(topic + "\0" + model)?.entry;
       const name = entry?.model || model || "";
       const title = displayTitle(index.titles[entry?.file] || fallbackTitles.get(entry?.file), entry?.topic || topic || "未找到文稿");
+      const teaser = slot.getAttribute("teaser")?.trim();
+      const complexity = slot.getAttribute("complexity") || "中";
       loadMissingTitle(entry);
       const src = coverUrl(entry, covers);
       // Preserve decoded images and keyboard focus when metadata or the viewport changes.
-      const key = JSON.stringify([entry?.id, name, entry?.grade, slot.getAttribute("complexity")]);
+      const key = JSON.stringify([entry?.id, name, entry?.grade, complexity, teaser]);
       const previous = cards.get(slot);
       const eager = i < (mobile.matches ? 2 : 5);
       if (previous?.key === key) {
-        if (previous.heading.textContent !== title) previous.heading.textContent = title;
+        if (previous.heading.textContent !== title) {
+          previous.heading.textContent = title;
+          textChanged = true;
+        }
         updateCover(slot, previous.art, src, eager);
         return;
       }
@@ -194,7 +216,6 @@
       placeholder.setAttribute("aria-hidden", "true");
       art.append(placeholder);
       updateCover(slot, art, src, eager);
-      const complexity = slot.getAttribute("complexity") || "中";
       const ribbon = element("span", "showcase-complexity complexity-" + ({"高":"high", "低":"low"}[complexity] || "medium"), complexity);
       ribbon.title = "严肃程度：" + complexity;
       ribbon.setAttribute("aria-label", ribbon.title);
@@ -209,14 +230,20 @@
       meta.append(element("span", "showcase-model", name), badge);
       const heading = element("h3", "showcase-title", title);
       card.append(art, heading, meta);
+      if (teaser) card.append(element("span", "showcase-teaser", teaser));
       cards.set(slot, { key, heading, art });
       const focused = slot.contains(document.activeElement);
       slot.replaceChildren(card);
+      textChanged = true;
       if (focused) card.focus({ preventScroll: true });
     });
     more.hidden = limit >= slots.length;
-    $("showcase").querySelector("[data-loading-message]")?.remove();
+    $("showcase").querySelector(".loading-message")?.remove();
     $("showcase").setAttribute("aria-busy", "false");
+    if (textChanged) {
+      cancelAnimationFrame(fitFrame);
+      fitFrame = requestAnimationFrame(fitShowcaseText);
+    }
   }
 
   function modelHeading(model) {
@@ -393,6 +420,8 @@
     saveView();
   });
   mobile.addEventListener("change", () => { if (catalog) renderCards(); });
+  if (window.ResizeObserver) new ResizeObserver(fitShowcaseText).observe(list);
+  else window.addEventListener("resize", fitShowcaseText);
 
   // Refresh resources independently. A stalled or missing optional index cannot delay the table.
   const signatures = new Map();
@@ -424,8 +453,9 @@
     if (catalog && (failedCovers.size || retryTitles)) renderCards();
     refreshResource("catalog", loadCatalog, renderCatalog, () => {
       if (!catalog) {
-        document.querySelectorAll("[data-loading-message]").forEach(label => {
-          label.textContent = label.dataset.loadingMessage + "暂时无法加载。";
+        document.querySelectorAll(".loading-message").forEach(label => {
+          const name = label.dataset.loadingMessage || label.parentElement.getAttribute("aria-label");
+          label.textContent = name + "暂时无法加载。";
           label.parentElement.setAttribute("aria-busy", "false");
         });
       }

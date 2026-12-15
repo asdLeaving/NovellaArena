@@ -4862,7 +4862,7 @@
       "time": "202611232221",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/画师_Claude-Opus-5.5_2611232221.txt",
       "manual": true
     },
@@ -5555,7 +5555,7 @@
       "time": "202612052202",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "D",
       "file": "texts/废土_claude-opus-5.5_2612052202.txt",
       "manual": true
     },
@@ -5764,7 +5764,7 @@
       "time": "202612122348",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "D",
       "file": "texts/双线_GPT-6.3-Astra_2612122348.txt",
       "manual": true
     },
@@ -5819,7 +5819,7 @@
       "time": "202612131451",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "E",
       "file": "texts/偏执_GPT-6.3-Astra_2612131451.txt",
       "manual": true
     },
@@ -5841,7 +5841,7 @@
       "time": "202612131546",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "E",
       "file": "texts/追求_GPT-6.3-Astra_2612131546.txt",
       "manual": true
     },

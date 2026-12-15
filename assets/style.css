@@ -331,13 +331,17 @@ th .vendor {
 .showcase-complexity.complexity-high { background: #b73535; color: #fff; }
 .showcase-complexity.complexity-medium { background: #efc64a; color: #342607; }
 .showcase-complexity.complexity-low { background: #287d4b; color: #fff; }
+.showcase-title, .showcase-model, .showcase-teaser {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+}
 .showcase-title {
   margin: 0.65rem 0 0.3rem;
   font-family: var(--serif);
   font-size: 1.03rem;
   font-weight: 600;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
+  line-height: 1.5rem;
 }
 .showcase-meta {
   display: flex;
@@ -357,7 +361,6 @@ th .vendor {
 .showcase-model {
   min-width: 0;
   flex: 1;
-  overflow-wrap: anywhere;
 }
 .showcase-grade {
   flex: none;
@@ -367,6 +370,11 @@ th .vendor {
   font-size: 0.875rem;
   font-weight: 600;
   text-align: center;
+}
+.showcase-teaser {
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  line-height: 1.25rem;
 }
 a.showcase-work:hover .showcase-art,
 a.showcase-work:focus-visible .showcase-art {
