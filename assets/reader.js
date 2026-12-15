@@ -522,12 +522,17 @@
     return /^(?:注释|注解|脚注|尾注|附注|参考资料|参考文献|资料来源|生成情况(?:备注|说明)?|生成说明|生成备注|创作与资料说明|创作说明|写作说明|素材说明|修订记|修订说明)\s*(?:[：:】）)\]]|$)/.test(text);
   }
 
-  function countWorkHan(lines, levels) {
+  const generationNote = /^【生成情况说明\s*[：:].+】$/;
+
+  function countWorkHan(lines, levels, titleIndex) {
+    // 无标题行时，生成说明可直接位于文首。只跳过说明本段，后面仍有正文。
+    const firstParagraph = lines.findIndex((line, index) => index > titleIndex && line);
+    const noteIndex = firstParagraph >= 0 && generationNote.test(lines[firstParagraph])
+      ? firstParagraph : -1;
     var end = lines.length;
-    // 只查找最后一个正文标题之后的附加内容；不改变页面上的原文和目录。
     for (var i = lines.length - 1; i > 0; i -= 1) {
       var text = lines[i].trim();
-      if (!text) continue;
+      if (!text || i === noteIndex) continue;
       if (isAppendixStart(text)) {
         end = i;
       } else if (levels.has(i)) {
@@ -535,7 +540,9 @@
       }
     }
     var count = 0;
-    for (var index = 0; index < end; index++) count += countHan(lines[index]);
+    for (var index = 0; index < end; index++) {
+      if (index !== noteIndex) count += countHan(lines[index]);
+    }
     return count;
   }
 
@@ -553,16 +560,17 @@
     var firstIndex = lines.findIndex(Boolean);
     var first = lines[firstIndex];
     var title = "";
-    if (first && first.length <= 22 && !/[。！？]$/.test(first)
+    if (first && first.length <= 22 && !generationNote.test(first) && !/[。！？]$/.test(first)
         && !levels.has(firstIndex) && !chapterOrdinal(first)) {
       title = displayTitle(first, "");
     }
+    const titleIndex = title ? firstIndex : -1;
     lines.forEach(function (text, index) {
-      if (!text || (index === firstIndex && title)) return;
+      if (!text || index === titleIndex) return;
       var level = levels.get(index);
       blocks.push(level ? { type: "h", level: level, text: text } : { type: "p", text: text });
     });
-    return { title: title, blocks: blocks, chars: countWorkHan(lines, levels) };
+    return { title: title, blocks: blocks, chars: countWorkHan(lines, levels, titleIndex) };
   }
 
   function loadReaderCover(entry, covers, title, onLoad) {

@@ -513,27 +513,6 @@
       "promptManual": true
     },
     {
-      "name": "同寝V2",
-      "grade": "E",
-      "promptFile": "prompts/同寝V2.txt",
-      "promptAt": "2026-12-01 15:23",
-      "promptManual": true
-    },
-    {
-      "name": "同寝V3",
-      "grade": "E",
-      "promptFile": "prompts/同寝V3.txt",
-      "promptAt": "2026-12-02 12:12",
-      "promptManual": true
-    },
-    {
-      "name": "同寝V4",
-      "grade": "E",
-      "promptFile": "prompts/同寝V4.txt",
-      "promptAt": "2026-12-12 21:48",
-      "promptManual": true
-    },
-    {
       "name": "生活与胃口",
       "grade": "B",
       "promptFile": "prompts/生活与胃口.txt",
@@ -552,6 +531,27 @@
       "grade": "B",
       "promptFile": "prompts/写作者V3.txt",
       "promptAt": "2026-12-03 23:46",
+      "promptManual": true
+    },
+    {
+      "name": "同寝V2",
+      "grade": "E",
+      "promptFile": "prompts/同寝V2.txt",
+      "promptAt": "2026-12-01 15:23",
+      "promptManual": true
+    },
+    {
+      "name": "同寝V3",
+      "grade": "E",
+      "promptFile": "prompts/同寝V3.txt",
+      "promptAt": "2026-12-02 12:12",
+      "promptManual": true
+    },
+    {
+      "name": "同寝V4",
+      "grade": "E",
+      "promptFile": "prompts/同寝V4.txt",
+      "promptAt": "2026-12-12 21:48",
       "promptManual": true
     },
     {
@@ -4708,7 +4708,7 @@
       "time": "202611221522",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/逃走_Claude-Opus-5.5_2611221522.txt",
       "manual": true
     },
@@ -5544,7 +5544,7 @@
       "time": "202612052200",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/意识_Claude-Opus-5.5_2612052200.txt",
       "manual": true
     },
@@ -5876,6 +5876,17 @@
       "harness": "codex",
       "grade": "",
       "file": "texts/魔法少女_GPT-6.3-Astra_2612131803.txt",
+      "manual": true
+    },
+    {
+      "id": "双线_Claude-Opus-5.5_2612152300",
+      "topic": "双线",
+      "model": "Claude Opus 5.5",
+      "time": "202612152300",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/双线_Claude-Opus-5.5_2612152300.txt",
       "manual": true
     }
   ]
