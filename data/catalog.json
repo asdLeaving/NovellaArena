@@ -5888,6 +5888,17 @@
       "grade": "",
       "file": "texts/双线_Claude-Opus-5.5_2612152300.txt",
       "manual": true
+    },
+    {
+      "id": "贵族败类_GPT-6.3-Astra_2612152359",
+      "topic": "贵族败类",
+      "model": "GPT 6.3 Astra",
+      "time": "202612152359",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/贵族败类_GPT-6.3-Astra_2612152359.txt",
+      "manual": true
     }
   ]
 }
