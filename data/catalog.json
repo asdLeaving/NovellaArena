@@ -5731,7 +5731,7 @@
       "time": "202612122235",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "D",
       "file": "texts/生活与胃口_GPT-6.3-Astra_2612122235.txt",
       "manual": true
     },
@@ -5852,7 +5852,7 @@
       "time": "202612131551",
       "effort": "max",
       "harness": "codex",
-      "grade": "",
+      "grade": "D",
       "file": "texts/意识V2_GPT-6.3-Astra_2612131551.txt",
       "manual": true
     },
@@ -5898,6 +5898,61 @@
       "harness": "codex",
       "grade": "",
       "file": "texts/贵族败类_GPT-6.3-Astra_2612152359.txt",
+      "manual": true
+    },
+    {
+      "id": "分析者_GPT-6.3-Astra_2612171204",
+      "topic": "分析者",
+      "model": "GPT 6.3 Astra",
+      "time": "202612171204",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/分析者_GPT-6.3-Astra_2612171204.txt",
+      "manual": true
+    },
+    {
+      "id": "洋葱骑士_GPT-6.3-Astra_2612171204",
+      "topic": "洋葱骑士",
+      "model": "GPT 6.3 Astra",
+      "time": "202612171204",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/洋葱骑士_GPT-6.3-Astra_2612171204.txt",
+      "manual": true
+    },
+    {
+      "id": "偏执_GPT-6.3-Astra_2612171214",
+      "topic": "偏执",
+      "model": "GPT 6.3 Astra",
+      "time": "202612171214",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/偏执_GPT-6.3-Astra_2612171214.txt",
+      "manual": true
+    },
+    {
+      "id": "科技乌托邦V2_GPT-5.6-Sol_2612172224",
+      "topic": "科技乌托邦V2",
+      "model": "GPT 5.6 Sol",
+      "time": "202612172224",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/科技乌托邦V2_GPT-5.6-Sol_2612172224.txt",
+      "manual": true
+    },
+    {
+      "id": "同寝V4_GPT-5.6-Sol_2612172226",
+      "topic": "同寝V4",
+      "model": "GPT 5.6 Sol",
+      "time": "202612172226",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/同寝V4_GPT-5.6-Sol_2612172226.txt",
       "manual": true
     }
   ]
