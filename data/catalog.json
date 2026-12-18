@@ -4015,7 +4015,7 @@
       "time": "202611181427",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/祛魅_Claude-Opus-5.5_2611181427.txt",
       "manual": true
     },
@@ -4851,7 +4851,7 @@
       "time": "202611232216",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/失调_Claude-Opus-5.5_2611232216.txt",
       "manual": true
     },
@@ -5953,6 +5953,72 @@
       "harness": "codex",
       "grade": "",
       "file": "texts/同寝V4_GPT-5.6-Sol_2612172226.txt",
+      "manual": true
+    },
+    {
+      "id": "高魔_GPT-6.3-Astra_2612181228",
+      "topic": "高魔",
+      "model": "GPT 6.3 Astra",
+      "time": "202612181228",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/高魔_GPT-6.3-Astra_2612181228.txt",
+      "manual": true
+    },
+    {
+      "id": "祛魅_GPT-6.3-Astra_2612181232",
+      "topic": "祛魅",
+      "model": "GPT 6.3 Astra",
+      "time": "202612181232",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/祛魅_GPT-6.3-Astra_2612181232.txt",
+      "manual": true
+    },
+    {
+      "id": "公关_GPT-6.3-Astra_2612181236",
+      "topic": "公关",
+      "model": "GPT 6.3 Astra",
+      "time": "202612181236",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/公关_GPT-6.3-Astra_2612181236.txt",
+      "manual": true
+    },
+    {
+      "id": "投射_GPT-6.3-Astra_2612181341",
+      "topic": "投射",
+      "model": "GPT 6.3 Astra",
+      "time": "202612181341",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/投射_GPT-6.3-Astra_2612181341.txt",
+      "manual": true
+    },
+    {
+      "id": "走走停停_GPT-6.3-Astra_2612181344",
+      "topic": "走走停停",
+      "model": "GPT 6.3 Astra",
+      "time": "202612181344",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/走走停停_GPT-6.3-Astra_2612181344.txt",
+      "manual": true
+    },
+    {
+      "id": "埃德尔斯坦_GPT-6.3-Astra_2612181358",
+      "topic": "埃德尔斯坦",
+      "model": "GPT 6.3 Astra",
+      "time": "202612181358",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/埃德尔斯坦_GPT-6.3-Astra_2612181358.txt",
       "manual": true
     }
   ]
