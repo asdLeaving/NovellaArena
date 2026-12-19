@@ -3773,7 +3773,7 @@
       "time": "202611171206",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "B",
+      "grade": "A",
       "file": "texts/写作者V2_Claude-Opus-5.5_2611171206.txt",
       "manual": true
     },
@@ -4719,7 +4719,7 @@
       "time": "202611221544",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "B",
       "file": "texts/自闭_Claude-Opus-5.5_2611221544.txt",
       "manual": true
     },
@@ -6019,6 +6019,72 @@
       "harness": "codex",
       "grade": "",
       "file": "texts/埃德尔斯坦_GPT-6.3-Astra_2612181358.txt",
+      "manual": true
+    },
+    {
+      "id": "偏执_GPT-6.3-Astra_2612191216",
+      "topic": "偏执",
+      "model": "GPT 6.3 Astra",
+      "time": "202612191216",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/偏执_GPT-6.3-Astra_2612191216.txt",
+      "manual": true
+    },
+    {
+      "id": "追求_GPT-6.3-Astra_2612191217",
+      "topic": "追求",
+      "model": "GPT 6.3 Astra",
+      "time": "202612191217",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/追求_GPT-6.3-Astra_2612191217.txt",
+      "manual": true
+    },
+    {
+      "id": "身份_GPT-6.3-Astra_2612191221",
+      "topic": "身份",
+      "model": "GPT 6.3 Astra",
+      "time": "202612191221",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/身份_GPT-6.3-Astra_2612191221.txt",
+      "manual": true
+    },
+    {
+      "id": "双线_GPT-6.3-Astra_2612191233",
+      "topic": "双线",
+      "model": "GPT 6.3 Astra",
+      "time": "202612191233",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/双线_GPT-6.3-Astra_2612191233.txt",
+      "manual": true
+    },
+    {
+      "id": "意识V2_GPT-6.3-Astra_2612191240",
+      "topic": "意识V2",
+      "model": "GPT 6.3 Astra",
+      "time": "202612191240",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/意识V2_GPT-6.3-Astra_2612191240.txt",
+      "manual": true
+    },
+    {
+      "id": "灰域驾驶员_GPT-6.3-Astra_2612191241",
+      "topic": "灰域驾驶员",
+      "model": "GPT 6.3 Astra",
+      "time": "202612191241",
+      "effort": "max",
+      "harness": "codex",
+      "grade": "",
+      "file": "texts/灰域驾驶员_GPT-6.3-Astra_2612191241.txt",
       "manual": true
     }
   ]
