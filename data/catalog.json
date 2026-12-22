@@ -564,6 +564,11 @@
   ],
   "models": [
     {
+      "name": "Claude Opus 5.6",
+      "released": "2026-12-21",
+      "hidden": false
+    },
+    {
       "name": "GPT 6.3 Astra",
       "released": "2026-12-11",
       "hidden": false
@@ -656,7 +661,7 @@
     {
       "name": "GPT 6 Astra",
       "released": "2026-09-03",
-      "hidden": false
+      "hidden": true
     },
     {
       "name": "Claude Fable 5.1",
@@ -6085,6 +6090,248 @@
       "harness": "codex",
       "grade": "",
       "file": "texts/灰域驾驶员_GPT-6.3-Astra_2612191241.txt",
+      "manual": true
+    },
+    {
+      "id": "魔力_Claude-Opus-5.6_2612212020",
+      "topic": "魔力",
+      "model": "Claude Opus 5.6",
+      "time": "202612212020",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/魔力_Claude-Opus-5.6_2612212020.txt",
+      "manual": true
+    },
+    {
+      "id": "四饮者_claude-opus-5.6_2612212028",
+      "topic": "四饮者",
+      "model": "Claude Opus 5.6",
+      "time": "202612212028",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/四饮者_claude-opus-5.6_2612212028.txt",
+      "manual": true
+    },
+    {
+      "id": "拒稿_claude-opus-5-6_2612212056",
+      "topic": "拒稿",
+      "model": "Claude Opus 5.6",
+      "time": "202612212056",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "D",
+      "file": "texts/拒稿_claude-opus-5-6_2612212056.txt",
+      "manual": true
+    },
+    {
+      "id": "双线_claude-opus-5-6_2612212105",
+      "topic": "双线",
+      "model": "Claude Opus 5.6",
+      "time": "202612212105",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/双线_claude-opus-5-6_2612212105.txt",
+      "manual": true
+    },
+    {
+      "id": "走走停停_claude-opus-5-6_2612212106",
+      "topic": "走走停停",
+      "model": "Claude Opus 5.6",
+      "time": "202612212106",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/走走停停_claude-opus-5-6_2612212106.txt",
+      "manual": true
+    },
+    {
+      "id": "关系户_Claude-Opus-5.6_2612212115",
+      "topic": "关系户",
+      "model": "Claude Opus 5.6",
+      "time": "202612212115",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/关系户_Claude-Opus-5.6_2612212115.txt",
+      "manual": true
+    },
+    {
+      "id": "走走停停_claude-opus-5-6_2612212123",
+      "topic": "走走停停",
+      "model": "Claude Opus 5.6",
+      "time": "202612212123",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/走走停停_claude-opus-5-6_2612212123.txt",
+      "manual": true
+    },
+    {
+      "id": "灰域驾驶员_claude-opus-5-6_2612212129",
+      "topic": "灰域驾驶员",
+      "model": "Claude Opus 5.6",
+      "time": "202612212129",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/灰域驾驶员_claude-opus-5-6_2612212129.txt",
+      "manual": true
+    },
+    {
+      "id": "失调_claude-opus-5-6_2612212134",
+      "topic": "失调",
+      "model": "Claude Opus 5.6",
+      "time": "202612212134",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/失调_claude-opus-5-6_2612212134.txt",
+      "manual": true
+    },
+    {
+      "id": "废土V2_claude-opus-5-6_2612212135",
+      "topic": "废土V2",
+      "model": "Claude Opus 5.6",
+      "time": "202612212135",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/废土V2_claude-opus-5-6_2612212135.txt",
+      "manual": true
+    },
+    {
+      "id": "母亲V2_claude-opus-5-6_2612212148",
+      "topic": "母亲V2",
+      "model": "Claude Opus 5.6",
+      "time": "202612212148",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/母亲V2_claude-opus-5-6_2612212148.txt",
+      "manual": true
+    },
+    {
+      "id": "附魅V2_claude-opus-5-6_2612212157",
+      "topic": "附魅V2",
+      "model": "Claude Opus 5.6",
+      "time": "202612212157",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/附魅V2_claude-opus-5-6_2612212157.txt",
+      "manual": true
+    },
+    {
+      "id": "报道_claude-opus-5-6_2612212200",
+      "topic": "报道",
+      "model": "Claude Opus 5.6",
+      "time": "202612212200",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/报道_claude-opus-5-6_2612212200.txt",
+      "manual": true
+    },
+    {
+      "id": "同理心_claude-opus-5-6_2612212210",
+      "topic": "同理心",
+      "model": "Claude Opus 5.6",
+      "time": "202612212210",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/同理心_claude-opus-5-6_2612212210.txt",
+      "manual": true
+    },
+    {
+      "id": "连接_claude-opus-5-6_2612212211",
+      "topic": "连接",
+      "model": "Claude Opus 5.6",
+      "time": "202612212211",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/连接_claude-opus-5-6_2612212211.txt",
+      "manual": true
+    },
+    {
+      "id": "美国梦_claude-opus-5-6_2612212219",
+      "topic": "美国梦",
+      "model": "Claude Opus 5.6",
+      "time": "202612212219",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/美国梦_claude-opus-5-6_2612212219.txt",
+      "manual": true
+    },
+    {
+      "id": "普洱_Claude-Opus-5.6_2612212223",
+      "topic": "普洱",
+      "model": "Claude Opus 5.6",
+      "time": "202612212223",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/普洱_Claude-Opus-5.6_2612212223.txt",
+      "manual": true
+    },
+    {
+      "id": "生活与胃口_claude-opus-5-6_2612212228",
+      "topic": "生活与胃口",
+      "model": "Claude Opus 5.6",
+      "time": "202612212228",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/生活与胃口_claude-opus-5-6_2612212228.txt",
+      "manual": true
+    },
+    {
+      "id": "投资者经理_claude-opus-5-6_2612212232",
+      "topic": "投资者经理",
+      "model": "Claude Opus 5.6",
+      "time": "202612212232",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/投资者经理_claude-opus-5-6_2612212232.txt",
+      "manual": true
+    },
+    {
+      "id": "自闭_claude-opus-5-6_2612212242",
+      "topic": "自闭",
+      "model": "Claude Opus 5.6",
+      "time": "202612212242",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/自闭_claude-opus-5-6_2612212242.txt",
+      "manual": true
+    },
+    {
+      "id": "追求_claude-opus-5-6_2612212248",
+      "topic": "追求",
+      "model": "Claude Opus 5.6",
+      "time": "202612212248",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/追求_claude-opus-5-6_2612212248.txt",
+      "manual": true
+    },
+    {
+      "id": "决定_claude-opus-5-6_2612212248",
+      "topic": "决定",
+      "model": "Claude Opus 5.6",
+      "time": "202612212248",
+      "effort": "high",
+      "harness": "claude chat",
+      "grade": "",
+      "file": "texts/决定_claude-opus-5-6_2612212248.txt",
       "manual": true
     }
   ]

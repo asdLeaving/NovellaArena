@@ -110,6 +110,22 @@ const work = (topic, model = "Claude-Opus-5.5", title = "牺牲阳极") => ({
   name: topic + "_" + model + "_2611291121.txt", async text() { return title + "\r\n\r\n一\r\n正文"; },
 });
 
+test("hyphenated versions reuse dotted model columns and keep the manuscript filename", async () => {
+  const h = browser();
+  const file = work("次篇", "claude-opus-5-5");
+  await h.select([work("首篇"), file, work("末篇", "deepseek-v4-1-flash-1017")]);
+  await h.save();
+  assert.match(h.nodes.preview.textContent, /Claude Opus 5\.5/);
+  assert.equal(h.nodes.releaseWrap.classList.contains("hidden"), true);
+  await h.bulk();
+  const catalog = await h.json("data/catalog.json");
+  assert.equal(catalog.models.length, 2);
+  const entry = catalog.entries.find(e => e.topic === "次篇");
+  assert.equal(entry.model, "Claude Opus 5.5");
+  assert.equal(entry.file, "texts/" + file.name);
+  assert.equal(catalog.entries.find(e => e.topic === "末篇").model, "DeepSeek V4.1 Flash 1017");
+});
+
 test("multi-select saves one manuscript at a time, reuses the destination and merges title indexes", async () => {
   assert.match(html, /<input[^>]*id="file"[^>]*\bmultiple\b/);
   assert.doesNotMatch(html, /下载导入包|id="export"/);

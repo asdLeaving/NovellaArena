@@ -60,6 +60,9 @@
     s = s.replace(/网页.*$/, "").trim();
     s = s.replace(/([a-z])([A-Z])/g, "$1 $2");
     s = s.replace(/\bdeep\s+seek\b/gi, "DeepSeek");
+    // 先合并版本号中的短数字段（5-5 → 5.5），保留 1017 等日期后缀。
+    s = s.replace(/^(\D*)(\d{1,2}(?:-\d{1,2})+)(?=$|[\s_-]|[a-z]{2})/i,
+      (_, prefix, version) => prefix + version.replace(/-/g, "."));
     s = s.replace(/[_\-]+/g, " ");
     s = s.replace(/([A-Za-z]{2,})(\d)/g, "$1 $2");
     s = s.replace(/(\d)([A-Za-z])/g, "$1 $2");
