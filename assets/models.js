@@ -93,13 +93,13 @@
     return /^Grok\b/.test(name) ? "xhigh" : "high";
   }
 
-  /* DeepSeek 默认 opencode，Claude 默认 claude chat；GPT 沿用按时间选择 codex 的规则。 */
+  /* DeepSeek 默认 opencode，Claude 默认 claude code；GPT 沿用按时间选择 codex 的规则。 */
   function presetHarnessEffort(modelName, time12) {
     if (/^DeepSeek\b/.test(modelName)) {
       return { harness: "opencode", effort: "max" };
     }
     if (/^Claude\b/.test(modelName)) {
-      return { harness: "claude chat", effort: "high" };
+      return { harness: "claude code", effort: "high" };
     }
     if (isGpt(modelName) && time12 >= "202610031200") {
       return { harness: "codex", effort: "max" };

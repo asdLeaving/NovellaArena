@@ -257,7 +257,7 @@ test("one bulk click imports all remaining files with each model's own defaults"
   const h = browser();
   const cases = [
     ["GPT", "GPT-5.6-Sol", "codex", "max"],
-    ["Claude", "Claude-Opus-5.5", "claude chat", "high"],
+    ["Claude", "Claude-Opus-5.5", "claude code", "high"],
     ["DeepSeek", "DeepSeekV4.1Flash1017", "opencode", "max"],
     ["Grok", "Grok4.7", "cursor", "xhigh"],
     ["Gemini", "Gemini-4-Neon", "cursor", "high"],
