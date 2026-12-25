@@ -182,8 +182,12 @@
     for (const [line, size] of changes) line.style.fontSize = size + "px";
   }
 
+  function showcasePageSize() {
+    return mobile.matches ? 10 : 20;
+  }
+
   function renderCards() {
-    const limit = Math.min(slots.length, pages * (mobile.matches ? 10 : 15));
+    const limit = Math.min(slots.length, pages * showcasePageSize());
     let textChanged = false;
     slots.forEach((slot, i) => {
       slot.hidden = i >= limit;
@@ -413,7 +417,7 @@
   more.hidden = true;
   $("showcase").append(more);
   more.addEventListener("click", () => {
-    const firstNew = pages * (mobile.matches ? 10 : 15);
+    const firstNew = pages * showcasePageSize();
     pages++;
     renderCards();
     slots[firstNew]?.querySelector("a")?.focus({ preventScroll: true });
