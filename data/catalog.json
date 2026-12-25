@@ -6099,7 +6099,7 @@
       "time": "202612212020",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "B",
       "file": "texts/魔力_Claude-Opus-5.6_2612212020.txt",
       "manual": true
     },
@@ -6154,7 +6154,7 @@
       "time": "202612212115",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/关系户_Claude-Opus-5.6_2612212115.txt",
       "manual": true
     },
@@ -6187,7 +6187,7 @@
       "time": "202612212134",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "B",
       "file": "texts/失调_claude-opus-5-6_2612212134.txt",
       "manual": true
     },
@@ -6209,7 +6209,7 @@
       "time": "202612212148",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "A",
       "file": "texts/母亲V2_claude-opus-5-6_2612212148.txt",
       "manual": true
     },
@@ -6220,7 +6220,7 @@
       "time": "202612212157",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/附魅V2_claude-opus-5-6_2612212157.txt",
       "manual": true
     },
@@ -6231,7 +6231,7 @@
       "time": "202612212200",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/报道_claude-opus-5-6_2612212200.txt",
       "manual": true
     },
