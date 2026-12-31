@@ -3778,7 +3778,7 @@
       "time": "202611171206",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "B",
+      "grade": "A",
       "file": "texts/写作者V2_Claude-Opus-5.5_2611171206.txt",
       "manual": true
     },
@@ -6517,7 +6517,7 @@
       "time": "202612261627",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/废土_ClaudeOpus5.6_2612261627.txt",
       "manual": true
     },
@@ -6528,7 +6528,7 @@
       "time": "202612261629",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/闭锁_claude-opus-5-6_2612261629.txt",
       "manual": true
     },
@@ -6605,7 +6605,7 @@
       "time": "202612261707",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "D",
       "file": "texts/科技乌托邦_Claude-Opus-5.6_2612261707.txt",
       "manual": true
     },
@@ -6616,7 +6616,7 @@
       "time": "202612261709",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/古法编程_claude-opus-5-6_2612261709.txt",
       "manual": true
     },
@@ -6671,7 +6671,7 @@
       "time": "202612261730",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "D",
       "file": "texts/算子_claude-opus-5-6_2612261730.txt",
       "manual": true
     },
@@ -6684,6 +6684,39 @@
       "harness": "claude code",
       "grade": "",
       "file": "texts/研究院_claude-opus-5-6_2612261752.txt",
+      "manual": true
+    },
+    {
+      "id": "投资者经理_claude-opus-5-6_2612292350",
+      "topic": "投资者经理",
+      "model": "Claude Opus 5.6",
+      "time": "202612292350",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/投资者经理_claude-opus-5-6_2612292350.txt",
+      "manual": true
+    },
+    {
+      "id": "算子_claude-opus-5-6_2612302344",
+      "topic": "算子",
+      "model": "Claude Opus 5.6",
+      "time": "202612302344",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/算子_claude-opus-5-6_2612302344.txt",
+      "manual": true
+    },
+    {
+      "id": "拒稿_claude-opus-5-6_2612310103",
+      "topic": "拒稿",
+      "model": "Claude Opus 5.6",
+      "time": "202612310103",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/拒稿_claude-opus-5-6_2612310103.txt",
       "manual": true
     }
   ]
