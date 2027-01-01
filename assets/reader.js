@@ -223,9 +223,11 @@
     var chineseTitle = /^([零〇一二两三四五六七八九十百千万]{1,6})[\s·、.．:：]+(\S.*)$/.exec(text);
     if (chineseTitle) {
       chinese = chineseNumeralValue(chineseTitle[1]);
-      if (chinese !== null && !endsLikeNumberedBody(text) && !/\.{3}[”’"」』）)\]]*$/.test(text)
+      // 问号、感叹号可以是标题的一部分，待形成编号序列后再确认。
+      var needsContext = /[！？][”’"」』]*$/.test(text) && !/[。；;]/.test(chineseTitle[2]);
+      if (chinese !== null && (needsContext || !endsLikeNumberedBody(text)) && !/\.{3}[”’"」』）)\]]*$/.test(text)
           && !/[；;]\s*[一二三四五六七八九十百零〇]{1,3}、/.test(text)) {
-        return { index: index, value: chinese, kind: "chineseTitle", titled: true };
+        return { index: index, value: chinese, kind: "chineseTitle", titled: true, needsContext: needsContext };
       }
     }
     var arabic = /^(\d{1,3})$/.exec(text);
@@ -392,10 +394,16 @@
 
   function addInferredHeadings(lines, candidates, levels, standalone, anchorIndexes, hasBodyBetween) {
     var groups = [];
+    function follows(previous, item) {
+      return item.value === previous.value + 1 && item.closingSection === previous.closingSection
+        && hasBodyBetween(previous.index, item.index);
+    }
+
     function collectGroups(kind, list) {
       var current = [];
       function finish(before) {
         if (isStartNumber(current[0]?.value)
+            && current.some(function (item) { return !item.needsContext; })
             && (current.length >= 2 || kind === "chineseTitle" && hasBodyBetween(current[0].index, before))) {
           groups.push({
             kind: kind,
@@ -413,9 +421,7 @@
           current = [item];
           return;
         }
-        var consecutive = item.value === previous.value + 1;
-        var hasText = hasBodyBetween(previous.index, item.index);
-        if (consecutive && hasText && item.closingSection === previous.closingSection) current.push(item);
+        if (follows(previous, item)) current.push(item);
         else {
           finish(item.index);
           current = [item];
@@ -423,19 +429,26 @@
       });
       finish(lines.length);
     }
-    ["arabicTitle", "arabic", "chineseTitle", "chinese"].forEach(function (kind) {
+    ["arabicTitle", "arabic"].forEach(function (kind) {
       collectGroups(kind, candidates.filter(function (item) { return item.kind === kind; }));
     });
-    // Some manuscripts alternate titled and bare Chinese markers (for example,
-    // odd sections carry dates while even sections do not). If the titled-only
-    // pass cannot form a sequence, validate the combined family as one run.
-    var chineseTitleGroups = groups.filter(function (group) {
-      return group.kind === "chineseTitle" && group.items.length >= 3;
+    var chinese = candidates.filter(function (item) {
+      return item.kind === "chineseTitle" || item.kind === "chinese";
     });
-    var chineseTitles = candidates.filter(function (item) { return item.kind === "chineseTitle"; });
-    var chineseBare = candidates.filter(function (item) { return item.kind === "chinese"; });
-    if (!chineseTitleGroups.length && chineseTitles.length && chineseBare.length) {
-      collectGroups("chinese", chineseTitles.concat(chineseBare).sort(function (a, b) { return a.index - b.index; }));
+    var chineseTitles = chinese.filter(function (item) { return item.titled; });
+    var chineseBare = chinese.filter(function (item) { return !item.titled; });
+    // 编号始终连续时，带题名和只写数字的章节同级。重起编号时再区分章和节。
+    if (chineseTitles.length && chineseBare.length && chinese.every(function (item, index) {
+      return index === 0 || follows(chinese[index - 1], item);
+    })) {
+      collectGroups("chineseTitle", chinese);
+    } else {
+      collectGroups("chineseTitle", chineseTitles);
+      collectGroups("chinese", chineseBare);
+      var hasTitledSeries = groups.some(function (group) {
+        return group.kind === "chineseTitle" && group.items.length >= 3;
+      });
+      if (!hasTitledSeries && chineseTitles.length && chineseBare.length) collectGroups("chinese", chinese);
     }
     if (!groups.length) return;
 

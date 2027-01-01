@@ -610,6 +610,19 @@ a.cell .badge {
   height: auto;
   border-radius: 16px;
 }
+.audiobooks > p > a:not(.remarks-comic) {
+  display: inline-block;
+  max-width: 100%;
+}
+.audiobook-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  grid-column: 1 / -1;
+}
+.audiobook-controls button { min-height: 44px; }
+.audiobook-controls button:disabled { opacity: 0.5; cursor: default; }
 @media (min-width: 761px) {
   .audiobooks {
     display: grid;
@@ -620,6 +633,9 @@ a.cell .badge {
   .audiobooks > h2 { grid-column: 1 / -1; }
   .audiobooks > p { min-width: 0; }
   .audiobooks .remarks-comic { display: block; }
+}
+@media (min-width: 1024px) {
+  .audiobooks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .footer { padding: 0 0 1.1rem; font-size: 0.85rem; }
 .status, .error {

@@ -2082,7 +2082,7 @@
       "time": "202610161849",
       "effort": "high",
       "harness": "cursor",
-      "grade": "B",
+      "grade": "A",
       "file": "texts/价值_Claude-Opus-5.5_2610161849.txt",
       "manual": true,
       "preferred": true
@@ -2116,7 +2116,7 @@
       "time": "202610171808",
       "effort": "high",
       "harness": "cursor",
-      "grade": "B",
+      "grade": "A",
       "file": "texts/美院_Claude-Opus-5.5_2610171808.txt",
       "manual": true
     },
@@ -2491,7 +2491,7 @@
       "time": "202610201335",
       "effort": "high",
       "harness": "cursor",
-      "grade": "C",
+      "grade": "D",
       "file": "texts/研究院_Claude-Opus-5.5_2610201335.txt",
       "manual": true
     },
@@ -3008,7 +3008,7 @@
       "time": "202610261752",
       "effort": "max",
       "harness": "claude chat",
-      "grade": "C",
+      "grade": "D",
       "file": "texts/研究院_claude-opus-5.5_2610261752.txt",
       "manual": true
     },
@@ -5571,7 +5571,7 @@
       "time": "202612052203",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/闭锁_Claude-Opus-5.5_2612052203.txt",
       "manual": true
     },
@@ -5890,7 +5890,7 @@
       "time": "202612152300",
       "effort": "high",
       "harness": "claude chat",
-      "grade": "",
+      "grade": "C",
       "file": "texts/双线_Claude-Opus-5.5_2612152300.txt",
       "manual": true
     },
@@ -6242,7 +6242,7 @@
       "time": "202612212210",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "B",
       "file": "texts/同理心_claude-opus-5-6_2612212210.txt",
       "manual": true
     },
@@ -6539,7 +6539,7 @@
       "time": "202612261640",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "A",
       "file": "texts/身份_claude-opus-5-6_2612261640.txt",
       "manual": true
     },
@@ -6572,7 +6572,7 @@
       "time": "202612261654",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "B",
       "file": "texts/投射_claude-opus-5-6_2612261654.txt",
       "manual": true
     },
@@ -6682,7 +6682,7 @@
       "time": "202612261752",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "C",
       "file": "texts/研究院_claude-opus-5-6_2612261752.txt",
       "manual": true
     },
@@ -6693,7 +6693,7 @@
       "time": "202612292350",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "A",
       "file": "texts/投资者经理_claude-opus-5-6_2612292350.txt",
       "manual": true
     },
@@ -6704,7 +6704,7 @@
       "time": "202612302344",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "B",
       "file": "texts/算子_claude-opus-5-6_2612302344.txt",
       "manual": true
     },
@@ -6715,8 +6715,63 @@
       "time": "202612310103",
       "effort": "high",
       "harness": "claude code",
-      "grade": "",
+      "grade": "B",
       "file": "texts/拒稿_claude-opus-5-6_2612310103.txt",
+      "manual": true
+    },
+    {
+      "id": "科技乌托邦_claude-opus-5-6_2612311907",
+      "topic": "科技乌托邦",
+      "model": "Claude Opus 5.6",
+      "time": "202612311907",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/科技乌托邦_claude-opus-5-6_2612311907.txt",
+      "manual": true
+    },
+    {
+      "id": "内部调查_Claude-Opus-5.6_2612311948",
+      "topic": "内部调查",
+      "model": "Claude Opus 5.6",
+      "time": "202612311948",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/内部调查_Claude-Opus-5.6_2612311948.txt",
+      "manual": true
+    },
+    {
+      "id": "恐怖黎明_Claude-Opus-5.6_2612312000",
+      "topic": "恐怖黎明",
+      "model": "Claude Opus 5.6",
+      "time": "202612312000",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/恐怖黎明_Claude-Opus-5.6_2612312000.txt",
+      "manual": true
+    },
+    {
+      "id": "电工_claude-opus-5-6_2612312017",
+      "topic": "电工",
+      "model": "Claude Opus 5.6",
+      "time": "202612312017",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/电工_claude-opus-5-6_2612312017.txt",
+      "manual": true
+    },
+    {
+      "id": "意识_claude-opus-5-6_2612312054",
+      "topic": "意识",
+      "model": "Claude Opus 5.6",
+      "time": "202612312054",
+      "effort": "high",
+      "harness": "claude code",
+      "grade": "",
+      "file": "texts/意识_claude-opus-5-6_2612312054.txt",
       "manual": true
     }
   ]

@@ -140,6 +140,10 @@
                                                          "file":  "酒保_claude-opus-5-6_2612261531.webp",
                                                          "version":  "078ca7887203a455635196c4f6d286008c33f69ce340e0ef4e0e7409ac613fd1"
                                                      },
+                   "拒稿_claude-opus-5-6_2612310103":  {
+                                                         "file":  "拒稿_claude-opus-5-6_2612310103.webp",
+                                                         "version":  "bde5170f0d016d21eea69bf29e493e9efc22efe33e0e3dfda90b343dcb9e25a5"
+                                                     },
                    "决定_Claude-Opus-5.5_2611242237":  {
                                                          "file":  "决定_Claude-Opus-5.5_2611242237.webp",
                                                          "version":  "363f93c1c2215d3e145ae032589373aef395623247416dc44928a395b15ced2c"
@@ -212,6 +216,10 @@
                                                          "file":  "祛魅_Claude-Opus-5.5_2611181427.webp",
                                                          "version":  "86febfa1c8d81cccd90cc70ac3903b0473b60b690e59c23eca536be53fff0d46"
                                                      },
+                   "身份_claude-opus-5-6_2612261640":  {
+                                                         "file":  "身份_claude-opus-5-6_2612261640.webp",
+                                                         "version":  "408a5814af29fab63445974253beb17554cd5c2e3d4ace2f1b8774c76244b853"
+                                                     },
                    "失调_claude-opus-5-6_2612212134":  {
                                                          "file":  "失调_claude-opus-5-6_2612212134.webp",
                                                          "version":  "53e5369d036b8d17d927570c7bad777d4d0ba44cec198fdcbdb056e57f4fbaf9"
@@ -236,6 +244,10 @@
                                                         "file":  "四饮者_GPT-6.3-Astra_2612121934.webp",
                                                         "version":  "7c28ee16bdca029f23218c1c23a9701c4a740b465f8d4840f8439de7cf46cfc8"
                                                     },
+                   "算子_claude-opus-5-6_2612302344":  {
+                                                         "file":  "算子_claude-opus-5-6_2612302344.webp",
+                                                         "version":  "472b99d86c02a38f51e3414732f05d93bcf9f19ced571223b20704f8fea2aedd"
+                                                     },
                    "逃走_Claude-Opus-5.5_2611221522":  {
                                                          "file":  "逃走_Claude-Opus-5.5_2611221522.webp",
                                                          "version":  "ded6edd42f1f344a4409d7cfa77ae99ef7200910fd184e1d9c47473d33092c1d"
@@ -248,6 +260,10 @@
                                                            "file":  "逃走V2_Claude-Opus-5.5_2610180121.webp",
                                                            "version":  "536d8f61d977c433c75a3f2864976e29757c21c19272826068a60958fccb4e32"
                                                        },
+                   "同理心_claude-opus-5-6_2612212210":  {
+                                                          "file":  "同理心_claude-opus-5-6_2612212210.webp",
+                                                          "version":  "bb682e22424665cc5308bb5ede24dc6b340c56f5430a4ec0d59d5fa7d0e46a23"
+                                                      },
                    "同寝_Claude-Fable-5.2_2611171300":  {
                                                           "file":  "同寝_Claude-Fable-5.2_2611171300.webp",
                                                           "version":  "5e69ab966bbed1fe12576f92a54ec560e372a2757926942ea9dc5b8b7591e3a6"
@@ -264,6 +280,14 @@
                                                          "file":  "投射_Claude-Opus-5.5_2611180004.webp",
                                                          "version":  "9ceb4955774d4ec79d28ca59952169c7efa511ee9df9edb72bdf31799c7fc2c4"
                                                      },
+                   "投射_claude-opus-5-6_2612261654":  {
+                                                         "file":  "投射_claude-opus-5-6_2612261654.webp",
+                                                         "version":  "82d8c0cdaaae043b1221bb8ecf62c4ed62d6cab333bacafac216590f396f8bb7"
+                                                     },
+                   "投资者经理_claude-opus-5-6_2612292350":  {
+                                                            "file":  "投资者经理_claude-opus-5-6_2612292350.webp",
+                                                            "version":  "0951695aec6a3abe62360a3f4fd91c0d9f41cc0551cd80e27d947a8f66c6768d"
+                                                        },
                    "写作者_Claude-Opus-5.5_2610181611":  {
                                                           "file":  "写作者_Claude-Opus-5.5_2610181611.webp",
                                                           "version":  "63394f0bf90bf20bc85e7eef506d0a5ddf2320481c61642a940469b3d473155e"

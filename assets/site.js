@@ -27,6 +27,8 @@
     saved = JSON.parse(sessionStorage.getItem(viewKey)) || saved;
   } catch { /* Private browsing may disable storage. */ }
   let pages = Math.max(1, Number(saved.pages) || 1);
+  let audioBatches = Math.max(1, Number(saved.audioBatches) || 1);
+  let audioPage = Math.max(0, Number(saved.audioPage) || 0);
   let selectedGrade = ["", "A", "B", "C", "D", "E"].includes(saved.grade) ? saved.grade : null;
   let showAllActive = saved.all === true;
   let catalog;
@@ -391,7 +393,7 @@
   function saveView() {
     if (!catalog) return;
     const arenaIndex = { topic: topicFilter.value, model: modelFilter.value, all: showAllActive, grade: selectedGrade,
-      pages, left: wrap.scrollLeft, top: wrap.scrollTop, y: window.scrollY };
+      pages, audioBatches, audioPage, left: wrap.scrollLeft, top: wrap.scrollTop, y: window.scrollY };
     try { sessionStorage.setItem(viewKey, JSON.stringify(arenaIndex)); } catch { /* Storage may be full. */ }
     try { history.replaceState({ ...history.state, arenaIndex }, ""); } catch { /* Storage may be unavailable. */ }
   }
@@ -426,6 +428,59 @@
   mobile.addEventListener("change", () => { if (catalog) renderCards(); });
   if (window.ResizeObserver) new ResizeObserver(fitShowcaseText).observe(list);
   else window.addEventListener("resize", fitShowcaseText);
+
+  function setupAudiobooks() {
+    const section = $("audiobooks");
+    const books = Array.from(section.querySelectorAll(":scope > p"));
+    const singleColumn = window.matchMedia("(max-width: 760px)");
+    const batchSize = 18;
+    const pageSize = 10;
+    const pageCount = Math.ceil(books.length / pageSize);
+    if (pageCount <= 1) return;
+    audioPage = Math.min(audioPage, pageCount - 1);
+
+    const controls = element("div", "audiobook-controls");
+    const prev = element("button", "button", "上一页");
+    const status = element("span", "note");
+    const next = element("button", "button");
+    status.setAttribute("role", "status");
+    for (const button of [prev, next]) {
+      button.type = "button";
+      button.setAttribute("aria-controls", section.id);
+    }
+    controls.append(prev, status, next);
+    section.append(controls);
+
+    function renderBooks() {
+      const paged = singleColumn.matches;
+      const start = paged ? audioPage * pageSize : 0;
+      const end = paged ? start + pageSize : audioBatches * batchSize;
+      books.forEach((book, i) => { book.hidden = i < start || i >= end; });
+      prev.hidden = status.hidden = !paged;
+      prev.disabled = start === 0;
+      status.textContent = "第 " + (audioPage + 1) + " / " + pageCount + " 页";
+      next.textContent = paged ? "下一页" : "显示更多";
+      next.disabled = end >= books.length;
+      controls.hidden = !paged && next.disabled;
+    }
+
+    function changeBooks(direction) {
+      const paged = singleColumn.matches;
+      const firstNew = paged ? (audioPage + direction) * pageSize : audioBatches * batchSize;
+      if (!books[firstNew]) return;
+      if (paged) audioPage += direction;
+      else audioBatches++;
+      renderBooks();
+      if (paged) section.scrollIntoView({ block: "start", behavior: "instant" });
+      books[firstNew].querySelector("a")?.focus({ preventScroll: true });
+      saveView();
+    }
+    prev.addEventListener("click", () => changeBooks(-1));
+    next.addEventListener("click", () => changeBooks(1));
+    singleColumn.addEventListener("change", renderBooks);
+    renderBooks();
+  }
+  setupAudiobooks();
 
   // Refresh resources independently. A stalled or missing optional index cannot delay the table.
   const signatures = new Map();
